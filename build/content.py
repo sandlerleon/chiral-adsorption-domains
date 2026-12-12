@@ -2,38 +2,38 @@
 """Manuscript content (The Journal of Chemical Physics, Article; special topic "Emerging Frontiers in Surface
 Spectroscopy and Microscopy"). Markup: *italic*, _{sub}, ^{sup}, [@key,key] citations (AIP numbered, superscript)."""
 
-TITLE = ("Survival of contrast, orientational order, and topology of chiral adsorption domains under surface transport "
-         "and finite-resolution measurement")
+TITLE = ("Recoverability of chiral adsorption domains in surface spectroscopy and microscopy: Anisotropic transport, "
+         "spectral identifiability, and topology")
 AUTHOR = "Leon Sandler"
 AFFIL = "Independent Researcher, Northbrook, Illinois 60062, USA"
 EMAIL = "sandler.leon@gmail.com"
 ORCID = "0009-0007-4584-808X"
-CODE_DOI = "10.5281/zenodo.25110823"
-VERSION = "1.1.0"
-EXT_RUNTIME = "4 min 20 s"
+CODE_DOI = "10.5281/zenodo.25125834"
+VERSION = "1.2.0"
+EXT_RUNTIME = "6 min 25 s"
 GITHUB = "https://github.com/sandlerleon/chiral-adsorption-domains"
 ARTICLE_TYPE = "Article"
 SPECIAL_TOPIC = "Special Topic: Emerging Frontiers in Surface Spectroscopy and Microscopy"
 
 ABSTRACT = (
-    "Two chiral surfaces can carry identical distributions of enantioselective adsorption energies, hence the "
-    "same equilibrium enantiomeric excess, yet arrange their selective sites as islands, dispersed sites, ribbons "
-    "or networks. We ask which features of the arrangement survive transport and finite-resolution measurement. "
-    "For selection at entry followed by enantiomer-independent transport, the local enantiomeric excess is the "
-    "site map filtered by the Laplace transform of the residence-time distribution; kinetic Monte Carlo confirms "
-    "this for isotropic and anisotropic hopping, and ribbons survive only if they run along the fast axis. Within "
-    "the independent-site equilibrium model, diffusion obeying detailed balance does not attenuate local "
-    "selectivity. Closed-form linear recoverability predicts whether smoothing helps in 1322 of 1330 "
-    "conditions; with settings frozen beforehand, a spectral rule never lost to the unprocessed map on six "
-    "independent surface families, although spatially correlated noise removed its advantage. A spectroscopic "
-    "forward model shows that vibrational maps carry chiral contrast only through a diastereomeric difference "
-    "spectrum: with identical spectra, precision fell to chance while enhancement hotspots still produced "
-    "domain-like maps. A case study anchored in the geometry of cysteine on Au(110)-(1 × 2) turns these results "
-    "into barrier and temperature windows for scanning tunneling, tip-enhanced Raman and nanoscale infrared "
-    "mapping. At molecular resolution, winding numbers separate domain walls from disclinations, which survive "
-    "coarse-graining. Persistent homology with spatial matching recovers island components in place (recall "
-    "0.81, precision 0.92), whereas network loops matched the intrinsic count within 20% in only 45 of "
-    "135 conditions; the stability bound guaranteed survival in 9 of 405.")
+    "Two chiral surfaces can carry identical distributions of enantioselective adsorption energies, hence the same "
+    "equilibrium enantiomeric excess, yet arrange their selective sites as islands, dispersed sites, ribbons or "
+    "networks. We ask when surface spectroscopy and microscopy can recover this arrangement, and when apparent "
+    "structure comes instead from transport, blurring or heterogeneous enhancement. For selection at entry followed "
+    "by enantiomer-independent transport, the local enantiomeric excess is the site map filtered by the Laplace "
+    "transform of the residence-time distribution; kinetic Monte Carlo confirms this for anisotropic hopping, where "
+    "ribbons along the fast axis retain more contrast than ribbons across it. In the independent-site equilibrium "
+    "model, detailed-balance diffusion does not attenuate local selectivity. Closed-form recoverability predicts "
+    "whether smoothing helps in 1322 of 1330 conditions; a spectral rule frozen beforehand never lost to the "
+    "unprocessed map on six independent families, although correlated noise removed its advantage. For vibrational "
+    "intensity mapping, the model identifies the difference spectrum of distinguishable adsorbed states as the "
+    "carrier of local contrast: with identical spectra, precision fell to chance while enhancement hotspots "
+    "produced domain-like maps, and for weakly split bands a spatially varying band shift mimicked enantiomeric "
+    "excess. A case study of cysteine on Au(110)-(1 × 2) gives barrier and temperature windows for scanning "
+    "tunneling, tip-enhanced Raman and nanoscale infrared mapping. At molecular resolution, winding numbers separate "
+    "domain walls from disclinations. Persistent homology with spatial matching recovers island components in place "
+    "(recall 0.81, precision 0.92) but mostly not network loops; the stability bound guaranteed survival in 9 of 405 "
+    "conditions.")
 
 KEYWORDS = ("enantioselective adsorption; chiral surfaces; surface diffusion; kinetic Monte Carlo; scanning tunneling "
             "microscopy; tip-enhanced Raman spectroscopy; image reconstruction; Wiener filter; persistent homology; "
@@ -66,7 +66,9 @@ p("A map, however, is not the surface. Between the intrinsic arrangement of sele
   "Each operation removes spatial information, and they do not remove the same information. This paper asks a "
   "concrete question: if two surfaces share the same multiset of local adsorption energies, and hence the same "
   "equilibrium enantiomeric excess (ee), but arrange their selective sites differently, which features of the "
-  "arrangement can still be recovered after transport and measurement, and by what processing?")
+  "arrangement can still be recovered after transport and measurement, and by what processing? Put more sharply: "
+  "when can spatially resolved surface spectroscopy and microscopy recover genuine molecular organization, and when "
+  "do apparent structures arise instead from transport, instrumental blurring or heterogeneous signal enhancement?")
 p("Three descriptions of the arrangement are used, because they answer different questions. The first is spectral: "
   "the arrangement determines the spatial power spectrum of the site map, of which the global ee is only the "
   "zero-wavenumber component. The second is orientational: at molecular resolution, the orientations of the adsorbates "
@@ -79,7 +81,8 @@ p("Three descriptions of the arrangement are used, because they answer different
   "complementary equilibrium statement; (ii) closed-form linear recoverability, an information bound and a criterion "
   "for when smoothing helps, tested against simulation and then against six independent surface families with settings "
   "frozen beforehand; (iii) a spectroscopic forward model that states when a vibrational map can carry chiral contrast "
-  "at all and how enhancement hotspots imitate domains; (iv) the orientational and topological descriptors, including "
+  "at all, how enhancement hotspots imitate domains under finite resolution, and how imperfect spectral templates "
+  "create false chirality; (iv) the orientational and topological descriptors, including "
   "spatial matching of recovered features and a test of whether the stability theorem of persistent homology predicts "
   "which features survive; and (v) a case study anchored in the geometry of cysteine on Au(110)-(1 × 2), with the "
   "unknown kinetic parameters treated as ranges. All evidence is computational; the predictions for experiments are "
@@ -92,7 +95,7 @@ p("Each ingredient has precedents. Screened diffusion and residence-time argumen
   "What is new here is the connection between them: an explicit map from adsorption kinetics (entry selection, "
   "residence-time distribution, anisotropic hopping) through the instrument response to the fraction of a chiral "
   "arrangement that any linear estimate can recover; an identifiability condition that separates chiral contrast from "
-  "enhancement hotspots; a processing rule derived from that map and tested under a frozen protocol; and a direct test of "
+  "enhancement hotspots and band shifts; a processing rule derived from that map and tested under a frozen protocol; and a direct test of "
   "whether topological descriptors outlive linear contrast.")
 
 # =====================================================================================================================
@@ -159,7 +162,7 @@ p("For selective ribbons of period *p* that run along the fast axis, the fundame
 eq("Q_{1} = exp(−2π^{2}s_{M}^{2}/p^{2}) / (1 + 4π^{2}ℓ_{⊥}^{2}/p^{2})", "Q1")
 p("of its amplitude after transport and a Gaussian probe of rms width s_{M}; ℓ_{∥} does not enter. Without blur a ribbon "
   "array keeps half its fundamental amplitude only for *p* ≥ 2πℓ_{⊥}. Ribbons running across the fast axis are "
-  "filtered by ℓ_{∥} instead, so the orientation of a pattern relative to the fast axis decides whether it survives. "
+  "filtered by ℓ_{∥} instead, so the orientation of a pattern relative to the fast axis sets how much of it survives. Half-amplitude retention is a transport criterion, not a detection threshold, which also depends on noise and spectral contrast [Eqs. ([#rhoW]) and ([#Geff])]. "
   "Second, both lengths depend on temperature. With D = D_{0}exp(−E_{diff}/k_{B}T) and τ = τ_{0}exp(E_{des}/k_{B}T),")
 eq("ℓ = (D_{0}τ_{0})^{1/2} exp[(E_{des} − E_{diff})/2k_{B}T],", "ellT")
 p("so that ℓ *decreases* with temperature whenever E_{des} > E_{diff}, the usual case: heating shortens the residence "
@@ -205,7 +208,7 @@ eq("I(**r**, ω) = P_{s}G(**r**)[c_{L}(**r**)S_{L}(ω) + c_{D}(**r**)S_{D}(ω)] 
 p("where c_{L,D} = (1 ± e^{loc})/2 are the local fractions of the two enantiomers, S_{L,D} their area-normalized "
   "spectra in the adsorbed state, P_{s} an overall scale, G(**r**) ≥ 0 the local field enhancement of the tip or "
   "substrate, and η white noise of variance σ_{ω}^{2} per spectral channel. With S_{±} = (S_{L} ± S_{D})/2 the signal is "
-  "P_{s}G(S_{+} + e^{loc}S_{−}): only S_{−} carries the ee. Per-pixel least squares in the basis (S_{+}, S_{−}) returns "
+  "P_{s}G(S_{+} + e^{loc}S_{−}): in this intensity model only S_{−} carries the ee. Per-pixel least squares in the basis (S_{+}, S_{−}) returns "
   "the coefficient P_{s}Ge^{loc} with noise variance σ_{ω}^{2}[(A^{T}A)^{−1}]_{−−}, A = (S_{+}, S_{−}). For two "
   "Lorentzian bands of half-width γ split by δ, S_{+} is even and S_{−} odd about the band center, so the two are "
   "orthogonal and the effective contrast-to-noise ratio is")
@@ -217,8 +220,14 @@ p("which replaces Γ in Eqs. ([#rhoW]) and ([#IG]). Two consequences are exact. 
   "observable such as Raman optical activity or chiral sum-frequency generation,[@barron2004,belkin2005] and for "
   "diastereomeric splitting the recoverable signal grows as δ^{2}/(δ^{2} + 4γ^{2}). Second, a nonuniform enhancement "
   "multiplies both channels. A single-band map and the unmixed difference coefficient P_{s}Ge^{loc} both carry the "
-  "enhancement pattern; the ratio of the difference to the sum coefficient cancels G but has noise proportional to "
-  "1/G. Site enhancements in surface-enhanced Raman scattering span orders of magnitude,[@fang2008] so we describe "
+  "enhancement pattern. The ratio of the difference to the sum coefficient cancels G exactly only when the probe "
+  "resolves single sites. With a point-spread function h_{M} the two coefficients are h_{M} ⊗ (Ge^{loc}) and "
+  "h_{M} ⊗ G, so their ratio is an enhancement-weighted local average of e^{loc}, not h_{M} ⊗ e^{loc}, and its noise "
+  "grows as 1/G. The sum coefficient is a pure map of P_{s}G only under the assumptions of Eq. ([#spec]), equal total "
+  "occupancy and spectra that do not change across the surface; in measured maps it also carries occupancy and "
+  "structure. A third consequence concerns imperfect templates. For weakly split bands, δ ≲ γ, "
+  "S_{−} ≈ (δ/2)dS_{+}/dω, so a local shift Δ of both bands projects onto the difference coefficient as an apparent "
+  "ee of about 2Δ/δ, which no ratio removes. Site enhancements in surface-enhanced Raman scattering span orders of magnitude,[@fang2008] so we describe "
   "the enhancement by its coefficient of variation CV(G), or the uniformity U_{G} = 1/[1 + CV(G)].")
 h2("F. Orientational order at molecular resolution")
 p("When individual adsorbates are resolved, a second channel becomes available: their orientations. Chiral adlayers "
@@ -313,7 +322,18 @@ p("*Extensions.* Anisotropic transport was checked by KMC with ℓ_{x} = 3, ℓ_
   "by δ = 0–24 channels, islands (ξ = 4, φ = 0.25) and noise chosen so that Γ_{eff} → 2 for well-separated bands with "
   "G = 1. Enhancement fields were log-normal with mean 1, correlation length 2 sites and CV(G) = 0–2. Three readouts were "
   "compared: the intensity at the L band maximum (single band), the unmixed difference coefficient, and the ratio of "
-  "difference to sum coefficients (sum floored at 0.05). Finally, the frozen scorers were applied, after the frozen test "
+  "difference to sum coefficients (sum floored at 0.05), each also after Gaussian smoothing of width 1.5 sites (for the "
+  "ratio, both coefficients smoothed before division). At δ = 0 the pseudoinverse returns c_{−} ≡ 0, so AP was "
+  "evaluated after breaking the ties with random perturbations of order 10^{−12}, which ranks the sites at random. Two "
+  "further experiments (stages psf and templates, added in this version) used the same model. In the first, the "
+  "probe blurred the two weighted fields h_{M} ⊗ (Gc_{L}) and h_{M} ⊗ (Gc_{D}) before noise was added and the spectra "
+  "were unmixed, with s_{M} = 0, 0.5, 1, 2 and 4 sites, CV(G) = 0, 0.5, 1 and 2, hotspot correlation lengths ξ_{G} = 1, "
+  "2 and 4 sites, δ = 8 and ten realizations per condition (530 maps). In the second, the analyst's templates were "
+  "split by δ_{a} = 2 channels (δ_{a}/γ = 2/3) while the true spectra were either identical (no chiral information) "
+  "or equal to the templates (genuine contrast), with one nuisance at a time: hotspots (CV(G) = 1); a uniform offset "
+  "of both bands by 0.05γ, 0.1γ or 0.2γ together with hotspots; a smooth field of band shifts (correlation length 4 "
+  "sites, rms 0.05γ, 0.1γ or 0.2γ); or a linear background whose amplitude at the band edges varied smoothly across "
+  "the surface (rms 2%, 5% or 10% of the band peak); ten realizations each (220 maps). Finally, the frozen scorers were applied, after the frozen test "
   "and outside it, to the six test families at Γ = 1, ℓ = 1, s_{M} = 0 with four noise models of equal variance: white; "
   "spatially correlated (white noise filtered by a Gaussian of width 1.5 sites); signal-dependent (variance "
   "proportional to 0.2 + |y|/e_{a}); and scan-line drift (half the variance as a random offset per scan line). The noise "
@@ -530,11 +550,37 @@ p("Enhancement heterogeneity imitates domains [Figs. 8(d)–8(f)]. With uniform 
   "to 0.21, so both increasingly showed the hotspots, and their AP fell to 0.31 and 0.59. The ratio of difference to "
   "sum coefficients removed the imprint (squared correlation with G ≤ 0.001) but amplified noise at weakly enhanced "
   "pixels, and its AP fell from 0.68 to 0.36. Smoothing both coefficients before taking the ratio kept the imprint "
-  "removed and raised the AP to 0.99 at CV(G) = 0 and 0.72 at CV(G) = 2, against 0.99 and 0.79 for the smoothed difference, whose squared correlation with G reached 0.25. In the null case of identical spectra with CV(G) = 1, the single-band map had chance AP "
+  "removed and raised the AP to 0.99 at CV(G) = 0 and 0.72 at CV(G) = 2, against 0.99 and 0.79 for the smoothed difference, whose squared correlation with G reached 0.25. The ratio therefore trades detection for robustness to hotspots; it is not uniformly better. In the null case of identical spectra with CV(G) = 1, the single-band map had chance AP "
   "(0.249) and a squared correlation of 0.86 with G: a structured map that contains no chiral information. The sum "
   "coefficient c_{+} is itself a map of P_{s}G, so comparing the c_{−} and c_{+} maps, and repeating the measurement "
   "with identical spectra (an achiral analog or a racemic, achiral environment), are the falsification controls for a "
   "claimed chiral domain pattern.")
+p("Finite resolution changes what the ratio estimates but not its main property (Fig. S2, Table S13). With the probe "
+  "blurring the enhanced signal before unmixing, the noiseless ratio departed from the blurred intrinsic map by a "
+  "relative rms error of 0.13 at s_{M} = 1 and 0.40 at s_{M} = 4 for CV(G) = 2, the enhancement-weighted "
+  "averaging of Sec. II E. Its squared correlation with the blurred enhancement stayed at most 0.012 at every width, "
+  "against up to 0.18 for the smoothed difference. For 0 < CV(G) ≤ 1 the smoothed ratio kept a higher AP than the "
+  "smoothed difference at every probe width (at s_{M} = 2 and CV(G) = 1, 0.88 against 0.85); at "
+  "CV(G) = 2 the smoothed difference was ahead by 0.06 without blur, and the two were within 0.02 at "
+  "s_{M} ≥ 2. Hotspots as large as the domains hurt the ratio most: at s_{M} = 2 and CV(G) = 2 its AP was 0.88, "
+  "0.74 and 0.62 for ξ_{G} = 1, 2 and 4, against 0.83, 0.76 and 0.69 for the smoothed "
+  "difference.")
+p("Imperfect spectral templates create false chirality (Fig. S2(c), Table S14). With identical true spectra and centered "
+  "templates, hotspots alone produced none (squared correlation of the smoothed difference with G 0.001; AP "
+  "0.25), because S_{+} is even and S_{−} odd about the band center. A uniform offset of the bands by 0.05γ, 0.1γ "
+  "and 0.2γ turned the hotspots into an apparent ee pattern, with squared correlation 0.34, 0.65 and 0.83 with G and a spread "
+  "of 0.19, 0.30 and 0.51 in the smoothed difference map, against 0.24 for genuine contrast and 0.16 for noise "
+  "alone. The ratio removed this pattern (squared correlation ≤ 0.001), and a check of whether c_{−} and "
+  "c_{+} are correlated flagged it (squared correlation 0.03, 0.14 and 0.35, against zero for genuine contrast with "
+  "uniform enhancement). A spatially varying band shift of the "
+  "same rms is not removed by either: the smoothed difference and the smoothed ratio both followed the shift field "
+  "(squared correlation 0.46, 0.77 and 0.92) with spreads of 0.21, 0.33 and 0.58, within 0.04 of the estimate 2Δ/δ_{a} "
+  "of Sec. II E combined in quadrature with the noise, while c_{−} and c_{+} stayed uncorrelated; on surfaces with "
+  "genuine contrast it lowered the AP from 0.89 to 0.80, 0.66 and 0.46. A sloped background with 2%, 5% and 10% edge "
+  "amplitude was milder (squared correlation 0.02, 0.10 and 0.32; genuine AP 0.90, 0.88 and 0.83). In every null case the AP against the "
+  "intrinsic map stayed at chance (0.25–0.26): the false patterns are structured but unrelated to the arrangement, and "
+  "in a measurement, where no intrinsic map is available, only a repeat with identical spectra or an independent "
+  "map of band positions can expose them.")
 h2("K. Robustness to other noise models (post hoc)")
 p("The frozen scorers were applied, after the frozen test, to four noise models of equal variance (Table S11). The rule "
   "kept its advantage over the raw map for white noise (28 wins, no losses), signal-dependent noise (30 wins, no "
@@ -593,7 +639,8 @@ h2("B. Hypotheses and outcomes")
 p("Table II states the hypotheses that the calculations tested, the falsification control for each, and what they "
   "showed. Several outcomes were negative or partial: topology did not outlive contrast, the stability theorem did not "
   "predict topological survival, the rule's advantage did not extend to correlated noise, the hotspot-free ratio readout "
-  "paid for its invariance in noise, and a racemic surface did not guarantee a zero nonlinear output. They are reported "
+  "paid for its invariance in noise and became an enhancement-weighted average under blur, imperfect spectral "
+  "templates created false chirality, and a racemic surface did not guarantee a zero nonlinear output. They are reported "
   "because they bound what the descriptors and the processing can add to the analysis of measured maps.")
 table("TABLE II. Hypotheses tested in this work, with the control that would falsify each.",
       ["Hypothesis", "Test and falsification control", "Outcome"],
@@ -603,18 +650,21 @@ table("TABLE II. Hypotheses tested in this work, with the control that would fal
        ["H4. Orientation descriptors add information beyond a scalar ee map", "Synthetic molecular-resolution maps (Fig. 5); control: noise-only defects", "Supported: winding separates walls from defects and survives coarse-graining"],
        ["H5. Topological features survive where linear contrast fails", "405 + 324 maps, persistence and IoU matching (Figs. 6, S1); control: dispersed sites", "Not supported in the tested range; island components recovered in place, network loops mostly not"],
        ["H6. The sup-norm stability bound predicts which features survive", "Same maps", "Not useful: guarantee applies in 9/405 conditions"],
-       ["H7. Anisotropic transport filters ribbons only through the transverse length", "Lattice, continuum and KMC retention; ribbons along versus across the fast axis (Fig. 7)", "Supported: Q_{1} within 0.012 of the lattice value; orientation decides survival"],
+       ["H7. Anisotropic transport filters ribbons only through the transverse length", "Lattice, continuum and KMC retention; ribbons along versus across the fast axis (Fig. 7)", "Supported: Q_{1} within 0.012 of the lattice value; orientation sets the retention"],
        ["H8. A vibrational map carries chiral contrast only through S_{−}", "Unmixing at δ/γ = 0–8 (Fig. 8); control: identical spectra", "Supported: chance AP at δ = 0; Eq. ([#Geff]) followed"],
-       ["H9. Enhancement hotspots imitate domains, and a ratio readout removes them", "CV(G) = 0–2 (Fig. 8); control: identical spectra with hotspots", "Partly: the ratio removes the imprint; smoothed, it matches the smoothed difference up to CV(G) = 1 and trails it at CV(G) = 2"],
+       ["H9. Enhancement hotspots imitate domains, and a ratio readout removes them", "CV(G) = 0–2 (Fig. 8); control: identical spectra with hotspots", "Partly: the ratio removes the imprint, also under blur, but becomes an enhancement-weighted average; smoothed, it leads the smoothed difference up to CV(G) = 1 and trails it at CV(G) = 2"],
        ["H10. The rule's advantage holds beyond white noise", "Four noise models, post hoc (Table S11)", "Not for correlated noise (15 losses in 30 maps)"],
-       ["H11. On a racemic surface an odd nonlinear step gives zero output", "Mirror-symmetric versus islands-versus-dispersed arrangements (Sec. IV G)", "Not supported in general: zero only for mirror-symmetric arrangements"]],
+       ["H11. On a racemic surface an odd nonlinear step gives zero output", "Mirror-symmetric versus islands-versus-dispersed arrangements (Sec. IV G)", "Not supported in general: zero only for mirror-symmetric arrangements"],
+       ["H12. Imperfect spectral templates do not create false chiral contrast", "Identical true spectra with band offset, band-shift field or sloped background (Fig. S2); control: genuine contrast at equal noise", "Not supported: a band-shift field of 0.1γ gives false contrast larger than the genuine one, and the ratio does not remove it"]],
       [5.4, 5.4, 5.6])
 h2("C. Experimental tests")
-p("The calculations suggest three measurements. (1) Matched surfaces: two surfaces with the same chemistry and the same "
+p("The calculations suggest five measurements. (1) Matched surfaces: two surfaces with the same chemistry and the same "
   "distribution of selective sites but different arrangements, for example vicinal crystals with uniform versus bunched "
   "steps at the same miscut,[@jeong1999] should give the same area-averaged ee [Eq. ([#ee_ads])] but different spectra, Betti "
   "numbers and maps. (2) Transport versus equilibrium: in the entry-selection regime, maps of the adsorbed layer or of "
-  "products should blur according to Eq. ([#subord]) as ℓ grows with temperature, and the kernel shape, cusped for exponential "
+  "products should blur according to Eq. ([#subord]) as the transport length increases, with its temperature "
+  "dependence set by the competition of activated hopping, desorption and the observation window [Eq. ([#ellT])], and "
+  "the kernel shape, cusped for exponential "
   "residence and Gaussian for a fixed delay, is itself a kinetic observable; if the layer is equilibrated, the map should "
   "not blur at all. (3) Processing: smoothing or denoising of TERS or nano-IR maps should be chosen from the measured "
   "spectrum and a noise estimate from a repeat scan, as in the spectral rule, rather than fixed in advance; and in STM "
@@ -626,7 +676,8 @@ p("The calculations suggest three measurements. (1) Matched surfaces: two surfac
   "controls: a claimed chiral domain pattern in TERS or SERS should appear in the difference coefficient c_{−} and not "
   "in the sum coefficient c_{+}, should vanish for an achiral analog or an achiral environment in which the two "
   "enantiomers have identical spectra, and should be reported with the band splitting and linewidth that set "
-  "Γ_{eff}.")
+  "Γ_{eff}, together with a map of band positions, since a band-shift field of a tenth of a linewidth can imitate the "
+  "pattern when δ ≲ γ.")
 h2("D. Limitations")
 p("Everything here is simulated. The surfaces are lattice models with two site types and equal occupancy; there are no "
   "lateral interactions, no coverage dependence of diffusion and no trapping, all of which real surfaces "
@@ -649,20 +700,20 @@ p("The global enantiomeric excess of a chiral surface is the zero-wavenumber par
   "filters the map by the Laplace transform of the residence-time distribution, which kinetic Monte Carlo confirms "
   "within sampling noise for isotropic and anisotropic hopping; within the independent-site equilibrium model, diffusion "
   "obeying detailed balance does not attenuate the local selectivity. On anisotropic surfaces the transport length "
-  "perpendicular to a pattern decides whether it survives, and the transport length depends non-monotonically on "
-  "temperature. Closed-form linear recoverability and an information "
+  "perpendicular to a pattern sets how much of it survives, and the transport length can depend non-monotonically "
+  "on temperature when a finite observation window, rather than desorption, ends the residence. Closed-form linear recoverability and an information "
   "bound then say how much of the arrangement a probe can recover, and the same expression predicts when smoothing "
   "helps: it helps compact domains, harms dispersed sites measured sharply, and is best chosen from the measured "
-  "spectrum, as long as the noise is close to white. In vibrational maps the chiral signal is carried only by the "
-  "difference spectrum of diastereomeric species, and enhancement hotspots produce domain-like maps that controls with "
-  "identical spectra expose. At molecular resolution, orientational order distinguishes domains from walls, and winding numbers "
+  "spectrum, as long as the noise is close to white. In vibrational intensity maps the local chiral signal is carried "
+  "by the difference spectrum of distinguishable adsorbed states; enhancement hotspots and spatially varying band "
+  "shifts produce domain-like maps, and controls with identical spectra expose them. At molecular resolution, orientational order distinguishes domains from walls, and winding numbers "
   "distinguish walls from defects robustly. Persistent homology separates geometries that linear measures do not, but "
   "in the tested range topology did not outlive contrast, and the worst-case stability bound was too conservative to "
   "predict it.")
 
 SUPP = ("See the supplementary material for the derivation of the lattice transfer functions and the smoothing criterion, "
         "the kinetic Monte Carlo algorithm, the frozen settings record, full development and test tables, and the Python "
-        "code that reproduces every figure and number (also archived at https://doi.org/10.5281/zenodo.25110823).")
+        "code that reproduces every figure and number (also archived at https://doi.org/10.5281/zenodo.25125834).")
 
 ACK = ("The author used Claude (Anthropic), an AI assistant, to help write and test the simulation code, run the "
        "analyses, draft the text and prepare the figures. The author reviewed and edited all content and takes full "
@@ -676,8 +727,8 @@ DECL = [
 ]
 
 DATA = ("The data that support the findings of this study are openly available in Zenodo at "
-        "https://doi.org/10.5281/zenodo.25110823, reference number [[REF]], and within the article and its supplementary "
-        "material. The code is also available at https://github.com/sandlerleon/chiral-adsorption-domains (release v1.1.0).")
+        "https://doi.org/10.5281/zenodo.25125834, reference number [[REF]], and within the article and its supplementary "
+        "material. The code is also available at https://github.com/sandlerleon/chiral-adsorption-domains (release v1.2.0).")
 
 REFS = {
     "hazen2001": "R. M. Hazen, T. R. Filley, and G. A. Goodfriend, Proc. Natl. Acad. Sci. U.S.A. **98**, 5487 (2001).",
@@ -719,7 +770,7 @@ REFS = {
     "stauffer1994": "D. Stauffer and A. Aharony, *Introduction to Percolation Theory*, 2nd ed. (Taylor & Francis, London, 1994).",
     "banerjee2018": "K. Banerjee-Ghosh, O. Ben Dor, F. Tassinari, E. Capua, S. Yochelis, A. Capua, S.-H. Yang, S. S. P. Parkin, S. Sarkar, L. Kronik *et al.*, Science **360**, 1331 (2018).",
     "naaman2012": "R. Naaman and D. H. Waldeck, J. Phys. Chem. Lett. **3**, 2178 (2012).",
-    "code2026": "L. Sandler, Code and data for: Survival of contrast, orientational order, and topology of chiral adsorption domains under surface transport and finite-resolution measurement, version 1.1.0, Zenodo (2026), https://doi.org/10.5281/zenodo.25110823.",
+    "code2026": "L. Sandler, Code and data for: Recoverability of chiral adsorption domains in surface spectroscopy and microscopy: Anisotropic transport, spectral identifiability, and topology, version 1.2.0, Zenodo (2026), https://doi.org/10.5281/zenodo.25125834.",
     "binnig1982": "G. Binnig, H. Rohrer, Ch. Gerber, and E. Weibel, Phys. Rev. Lett. **49**, 57 (1982).",
     "kuhnle2003": "A. Kühnle, T. R. Linderoth, and F. Besenbacher, J. Am. Chem. Soc. **125**, 14680 (2003).",
     "kuhnle2006": "A. Kühnle, T. R. Linderoth, and F. Besenbacher, J. Am. Chem. Soc. **128**, 1076 (2006).",

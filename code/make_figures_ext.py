@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures 7-8, Fig. S1 and results/summary_ext.json from the v1.1 extension results.
+"""Figures 7-8, Figs. S1-S2 and results/summary_ext.json from the v1.1 extension results.
 
     python make_figures_ext.py
 """
@@ -288,6 +288,62 @@ for model in ("white", "correlated", "signal_dependent", "scanline_drift"):
                            "rule_minus_raw": round(float(d.mean()), 3), "wins": int((d > 1e-9).sum()),
                            "losses": int((d < -1e-9).sum()), "n": len(rr),
                            "rule_s0_frac": round(float(np.mean([r["rule_s"] == 0 for r in rr])), 2)}
+
+# ------------------------------------------------------------------ Fig. S2: finite resolution and template errors (v1.2)
+PS = load("ext_psf.json")["rows"]
+TP = load("ext_templates.json")["rows"]
+SMS = (0.0, 0.5, 1.0, 2.0, 4.0)
+mean = lambda rr, f: float(np.mean([f(r) for r in rr]))
+psf_sum = {}
+for sM in SMS:
+    for cv in (0.0, 0.5, 1.0, 2.0):
+        rr = [r for r in PS if r["sM"] == sM and r["cv"] == cv]
+        psf_sum["sM=%g,cv=%g" % (sM, cv)] = {
+            "n": len(rr), "ratio_bias_rel": round(mean(rr, lambda r: r["ratio_bias_rel"]), 3),
+            **{m: {"ap": round(mean(rr, lambda r: r[m]["ap"]), 3), "c2_G": round(mean(rr, lambda r: r[m]["c2_G"]), 3)}
+               for m in ("single_band", "difference", "ratio", "difference_smoothed", "ratio_smoothed")}}
+psf_xi = {}
+for xi in (1.0, 2.0, 4.0):
+    rr = [r for r in PS if r["sM"] == 2.0 and r["cv"] == 2.0 and r["xi_G"] == xi]
+    psf_xi["xi=%g" % xi] = {m: round(mean(rr, lambda r: r[m]["ap"]), 3) for m in ("difference_smoothed", "ratio_smoothed")}
+SUM["psf"] = {"by_sM_cv": psf_sum, "sM2_cv2_by_xi": psf_xi}
+tp_sum = {}
+for kind, a in dict.fromkeys((r["kind"], r["strength"]) for r in TP):
+    for gen in (False, True):
+        rr = [r for r in TP if r["kind"] == kind and r["strength"] == a and r["genuine"] == gen]
+        tp_sum["%s,%g,%s" % (kind, a, "genuine" if gen else "null")] = {
+            "n": len(rr), "c2_cm_cp": round(mean(rr, lambda r: r["c2_cm_cp"]), 3),
+            **{m: {"ap": round(mean(rr, lambda r: r[m]["ap"]), 3), "c2_nuis": round(mean(rr, lambda r: r[m]["c2_nuis"]), 3),
+                   "sd": round(mean(rr, lambda r: r[m]["sd"]), 3)} for m in ("difference_smoothed", "ratio_smoothed")}}
+SUM["templates"] = tp_sum
+
+fig, axs = plt.subplots(1, 3, figsize=(W2, 2.35))
+ax = axs[0]
+for cv, col in ((1.0, CAT[0]), (2.0, CAT[1])):
+    ax.plot(SMS, [psf_sum["sM=%g,cv=%g" % (s_, cv)]["difference_smoothed"]["ap"] for s_ in SMS], "-o", color=col,
+            label="smoothed difference, CV %g" % cv)
+    ax.plot(SMS, [psf_sum["sM=%g,cv=%g" % (s_, cv)]["ratio_smoothed"]["ap"] for s_ in SMS], "--s", color=col,
+            label="smoothed ratio, CV %g" % cv)
+ax.set_xlabel("probe width $s_M$ (sites)"); ax.set_ylabel("AP"); ax.set_title("detection under blur")
+ax.set_ylim(0.45, 1.0); ax.legend(loc="lower left", fontsize=5.6); grid(ax); tag(ax, "a")
+ax = axs[1]
+for cv, col in ((0.5, CAT[2]), (1.0, CAT[0]), (2.0, CAT[1])):
+    ax.plot(SMS, [psf_sum["sM=%g,cv=%g" % (s_, cv)]["ratio_bias_rel"] for s_ in SMS], "-o", color=col, label="CV(G) = %g" % cv)
+ax.set_xlabel("probe width $s_M$ (sites)"); ax.set_ylabel("rms($R_0 - h_M\\otimes e$) / sd($h_M\\otimes e$)")
+ax.set_title("noiseless ratio vs blurred $e$"); ax.legend(loc="upper left"); grid(ax); tag(ax, "b")
+ax = axs[2]
+gen0 = tp_sum["none,0,genuine"]["difference_smoothed"]["sd"]
+null0 = tp_sum["none,0,null"]["difference_smoothed"]["sd"]
+for kind, lab, col, xs in (("offset_hotspots", "uniform offset + hotspots", CAT[1], (0.05, 0.1, 0.2)),
+                           ("shift_field", "band-shift field", CAT[6], (0.05, 0.1, 0.2)),
+                           ("sloped_background", "sloped background", CAT[2], (0.02, 0.05, 0.1))):
+    ax.plot(xs, [tp_sum["%s,%g,null" % (kind, x)]["difference_smoothed"]["sd"] for x in xs], "-o", color=col, label=lab)
+ax.axhline(gen0, color=INK, lw=1.0, ls="--"); ax.text(0.2, gen0 + 0.012, "genuine $e$", ha="right", fontsize=6, color=INK)
+ax.axhline(null0, color=INK2, lw=0.8, ls=":"); ax.text(0.2, null0 + 0.01, "noise only", ha="right", fontsize=6, color=INK2)
+ax.set_xlabel("nuisance strength"); ax.set_ylabel("sd of smoothed $c_-$")
+ax.set_title("false contrast, no chirality"); ax.legend(loc="upper left", fontsize=5.8); grid(ax); tag(ax, "c")
+fig.tight_layout(w_pad=1.2)
+save(fig, "FigS2_psf_templates")
 
 test = load("test_results.json")["rows"]
 rng = np.random.default_rng(11)

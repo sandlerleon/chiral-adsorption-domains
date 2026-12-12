@@ -119,7 +119,7 @@ para("Contents: S1 lattice transfer functions of the simulated transport; S2 smo
      "S3 orientation statistics; S4 simulation and analysis protocol, including the frozen-settings record; S5 complete "
      "development and test results, with per-family intervals; S6 topology and defect results; S7 extensions "
      "(spatial matching of topological features, robustness to noise models, Au(110) case-study parameters, "
-     "spectroscopic readout); S8 code (description and full listing).")
+     "enhancement hotspots under finite resolution, false chirality from spectral templates); S8 code (description and full listing).")
 
 # ------------------------------------------------------------------------------------------------ S1
 h("S1. Lattice transfer functions of the simulated transport")
@@ -357,6 +357,47 @@ for k, v in A["E_crit"].items():
 table("TABLE S12. Hopping barrier E_{diff}^{*} (eV) below which the transverse transport length exceeds ξ during a "
       "1000 s observation (ν = 10^{13} s^{−1}).", ["T (K)", "ξ (nm)", "A_{D}", "E_{diff}^{*} (eV)"], rows)
 
+
+# ---- v1.2: finite resolution and template errors
+para("*Enhancement hotspots under finite resolution* (stage psf). The probe blurs h_{M} ⊗ (Gc_{L}) and h_{M} ⊗ (Gc_{D}) "
+     "before white noise is added to each of 64 channels and the spectra are unmixed (δ = 8, γ = 3, islands ξ = 4, "
+     "φ = 0.25; ten realizations per condition, three hotspot correlation lengths ξ_{G} = 1, 2, 4 pooled for CV(G) > 0). "
+     "Bias is the rms difference between the noiseless ratio R_{0} = h_{M} ⊗ (Ge)/h_{M} ⊗ G and h_{M} ⊗ e, relative "
+     "to the standard deviation of h_{M} ⊗ e. Imprint is the squared correlation with h_{M} ⊗ G.")
+PS_ = X["psf"]["by_sM_cv"]
+rows = []
+for k, v in PS_.items():
+    sM_, cv_ = [x.split("=")[1] for x in k.split(",")]
+    rows.append([sM_, cv_, "%.3f" % v["ratio_bias_rel"]] +
+                ["%.3f" % v[m]["ap"] for m in ("single_band", "difference", "ratio", "difference_smoothed", "ratio_smoothed")] +
+                ["%.3f" % v[m]["c2_G"] for m in ("difference_smoothed", "ratio_smoothed")])
+table("TABLE S13. Average precision of five readouts under probe blur s_{M} and enhancement heterogeneity CV(G); bias of "
+      "the noiseless ratio; hotspot imprint of the two smoothed readouts.",
+      ["s_{M}", "CV(G)", "ratio bias", "AP band", "AP diff.", "AP ratio", "AP diff. sm.", "AP ratio sm.",
+       "imprint diff. sm.", "imprint ratio sm."], rows, size=7)
+para("*False chirality from spectral templates* (stage templates). Templates split by δ_{a} = 2 (γ = 3). Null: true "
+     "spectra identical; genuine: true spectra equal to the templates. Nuisances as in the Methods of the paper; strength is "
+     "CV(G) for hotspots, in units of γ for the offset and the shift field, and in units of the band peak for the background slope. "
+     "Spread is the standard deviation of the smoothed difference map; nuisance is its squared correlation with the "
+     "nuisance field (G, the shift field or the slope field).")
+TP_ = X["templates"]
+rows = []
+for k, v in TP_.items():
+    kind, a, case = k.split(",")
+    rows.append([kind.replace("_", " "), a, case, "%.3f" % v["difference_smoothed"]["ap"], "%.3f" % v["ratio_smoothed"]["ap"],
+                 "%.3f" % v["difference_smoothed"]["sd"], "%.3f" % v["difference_smoothed"]["c2_nuis"],
+                 "%.3f" % v["ratio_smoothed"]["c2_nuis"], "%.3f" % v["c2_cm_cp"]])
+table("TABLE S14. Template errors: AP of the smoothed difference and smoothed ratio, spread of the smoothed difference "
+      "map, squared correlation with the nuisance field, and squared correlation between c_{−} and c_{+} (ten maps per row).",
+      ["nuisance", "strength", "truth", "AP diff. sm.", "AP ratio sm.", "spread", "nuisance diff. sm.",
+       "nuisance ratio sm.", "c_{−} vs c_{+}"], rows, size=7)
+pic = doc.add_paragraph()
+pic.add_run().add_picture(os.path.join(RES, "..", "figs", "FigS2_psf_templates.png"), width=Inches(6.5))
+para("FIG. S2. (a) AP of the smoothed difference (solid) and smoothed ratio (dashed) versus probe width for CV(G) = 1 and "
+     "2. (b) Relative error of the noiseless ratio against the blurred intrinsic map. (c) Spread of the smoothed difference "
+     "map with identical true spectra under a uniform band offset with hotspots, a band-shift field and a sloped "
+     "background, against the spread for genuine contrast (dashed) and for noise alone (dotted).", size=10)
+
 # ------------------------------------------------------------------------------------------------ S8
 h("S8. Code")
 para("The calculations use Python 3.11.9 with NumPy 2.4.6, SciPy 1.17.1, scikit-learn 1.9.1, Numba 0.68.1, GUDHI 3.13.0 "
@@ -367,13 +408,13 @@ for f, d_ in (("cd_core.py", "surfaces, transfer functions, filters, scorers, KM
               ("make_figures.py", "Figs. 1–6 and summary.json (bootstrap intervals and summaries)"),
               ("cd_ext.py", "anisotropic transfer function and KMC, ribbon arrays, Au(110) residence model, spectroscopic "
                             "bands and unmixing, enhancement fields, periodic component matching"),
-              ("run_extensions.py", "stages aniso, ribbons, au110, spectro, topomatch, noise and racemic"),
-              ("make_figures_ext.py", "Figs. 7, 8, S1 and summary_ext.json")):
+              ("run_extensions.py", "stages aniso, ribbons, au110, spectro, topomatch, noise, racemic, psf and templates"),
+              ("make_figures_ext.py", "Figs. 7, 8, S1, S2 and summary_ext.json")):
     para("• " + f + ": " + d_)
 para("The code, results and build scripts are archived at https://doi.org/" + C.CODE_DOI + " and available at "
      "https://github.com/sandlerleon/chiral-adsorption-domains (release v[[VERSION]]). Run order: python run_experiments.py "
      "baseline kmc detect dev freeze test orient topo readout; python make_figures.py; python run_extensions.py aniso "
-     "ribbons au110 spectro topomatch noise racemic; python make_figures_ext.py. On an Intel Core i7-4770 (3.4 GHz) the "
+     "ribbons au110 spectro topomatch noise racemic psf templates; python make_figures_ext.py. On an Intel Core i7-4770 (3.4 GHz) the "
      "first command took 9 min 57 s and the extensions [[EXT_RUNTIME]]. The test stage runs only once by design: delete "
      "nothing, but move test_results.json aside to rerun. The full listing follows.".replace("[[VERSION]]", C.VERSION)
      .replace("[[EXT_RUNTIME]]", C.EXT_RUNTIME))

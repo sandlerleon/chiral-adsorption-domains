@@ -2,12 +2,24 @@
 
 Code, results and manuscript for
 
-> L. Sandler, "Survival of contrast, orientational order, and topology of chiral adsorption domains under surface
-> transport and finite-resolution measurement" (manuscript prepared for *The Journal of Chemical Physics*).
+> L. Sandler, "Recoverability of chiral adsorption domains in surface spectroscopy and microscopy: Anisotropic
+> transport, spectral identifiability, and topology" (manuscript prepared for *The Journal of Chemical Physics*;
+> titled "Survival of contrast, orientational order, and topology of chiral adsorption domains under surface transport
+> and finite-resolution measurement" up to v1.1.0).
 
 Archived on Zenodo (concept DOIs resolve to the latest version): code and data
-https://doi.org/10.5281/zenodo.25110557 (v1.1.0: https://doi.org/10.5281/zenodo.25110823; v1.0.0:
+https://doi.org/10.5281/zenodo.25110557 (v1.2.0: https://doi.org/10.5281/zenodo.25125834; v1.1.0:
+https://doi.org/10.5281/zenodo.25110823; v1.0.0:
 https://doi.org/10.5281/zenodo.25110558), manuscript preprint https://doi.org/10.5281/zenodo.25110554.
+
+## v1.2.0 (final revision before submission)
+
+Added: enhancement hotspots under finite instrument resolution (stage `psf`: the ratio readout becomes an
+enhancement-weighted local average but still removes the hotspot imprint) and false chirality from imperfect spectral
+templates (stage `templates`: a spatially varying band shift mimics enantiomeric excess for weakly split bands and is not
+removed by the ratio); Fig. S2, Tables S13-S14. Qualified: ribbon survival, temperature dependence and spectroscopic
+identifiability claims; documented tie-breaking in the identical-spectra null. New title; `code/LICENSE`. All earlier
+stages are unchanged and reproduce exactly.
 
 ## v1.1.0 (revision after review)
 
@@ -25,9 +37,9 @@ unchanged and reproduce exactly.
 
 | folder | content |
 |---|---|
-| `code/` | `cd_core.py` (surfaces, transfer functions, KMC, filters, orientation, persistent homology), `run_experiments.py` (v1.0 stages), `make_figures.py` (Figs. 1–6 and `summary.json`), `cd_ext.py` + `run_extensions.py` + `make_figures_ext.py` (v1.1 extensions, Figs. 7, 8, S1, `summary_ext.json`), `requirements.txt`; see `code/README.md` |
+| `code/` | `cd_core.py` (surfaces, transfer functions, KMC, filters, orientation, persistent homology), `run_experiments.py` (v1.0 stages), `make_figures.py` (Figs. 1–6 and `summary.json`), `cd_ext.py` + `run_extensions.py` + `make_figures_ext.py` (v1.1-v1.2 extensions, Figs. 7, 8, S1, S2, `summary_ext.json`), `requirements.txt`; see `code/README.md` |
 | `results/` | JSON/NPZ output of every stage, including `frozen_settings.json` (written before the independent test) and `test_results.json` |
-| `figs/` | Figs. 1–8 and S1 (PNG 300 dpi, TIFF 600 dpi) |
+| `figs/` | Figs. 1–8, S1 and S2 (PNG 300 dpi, TIFF 600 dpi) |
 | `build/` | `content.py` (manuscript text), `build_manuscript.py`, `build_si.py` (python-docx) |
 | `manuscript/` | manuscript (docx, pdf) and supplementary material (pdf) |
 
@@ -38,7 +50,7 @@ pip install -r code/requirements.txt
 cd code
 python run_experiments.py baseline kmc detect dev freeze test orient topo readout
 python make_figures.py
-python run_extensions.py aniso ribbons au110 spectro topomatch noise racemic
+python run_extensions.py aniso ribbons au110 spectro topomatch noise racemic psf templates
 python make_figures_ext.py
 cd ../build
 python build_manuscript.py ../figs ../manuscript/Manuscript_JCP.docx

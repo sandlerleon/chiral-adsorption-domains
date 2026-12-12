@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extension stages added in v1.1 (results/ext_*.json). The v1.0 stages and the frozen test are untouched.
 
-    python run_extensions.py STAGE [STAGE ...]   stages: aniso ribbons au110 spectro topomatch noise racemic
+    python run_extensions.py STAGE [STAGE ...]   stages: aniso ribbons au110 spectro topomatch noise racemic psf templates
 
 aniso      anisotropic transport: KMC vs the anisotropic transfer function
 ribbons    ribbon detectability Q1, minimum detectable period, matched-energy geometries under anisotropy
@@ -9,6 +9,11 @@ au110      literature-anchored case study: cysteine on Au(110)-(1x2) (geometry f
 spectro    spectroscopic forward model: spectral identifiability and enhancement hotspots
 topomatch  spatial matching of topological features (component precision/recall), persistence-threshold sensitivity
 noise      post hoc robustness of the frozen scorers to correlated, signal-dependent and drift noise
+racemic    sign of a nonlinear global output on racemic surfaces (mirror-symmetric vs islands-vs-dispersed)
+psf        (v1.2) enhancement hotspots under finite instrument resolution: the probe blurs G*c_L and G*c_D before
+           unmixing, so the ratio becomes an enhancement-weighted local average
+templates  (v1.2) false chirality from imperfect spectral templates: identical true spectra analysed with split
+           templates, plus a global peak offset, a spatially varying peak shift or a sloped background
 """
 import json
 import os
@@ -358,6 +363,107 @@ def stage_racemic():
                                     "g_saturating": float(g_sat(el).mean()),
                                     "skew_eloc": float(np.mean(el ** 3) / np.mean(el ** 2) ** 1.5)})
     dump("ext_racemic.json", out)
+
+
+# ===================================================================================================== psf (v1.2)
+SM_SPEC = 1.5          # fixed smoothing of the coefficient maps, as in stage_spectro
+
+
+def _readouts(I, SL, SD, iL):
+    cp, cm = X.unmix(I, SL, SD)
+    sm = lambda a: ndimage.gaussian_filter(a, SM_SPEC, mode="wrap")
+    return {"single_band": I[..., iL], "difference": cm, "ratio": cm / np.maximum(cp, 0.05),
+            "difference_smoothed": sm(cm), "ratio_smoothed": sm(cm) / np.maximum(sm(cp), 0.05)}, cp, cm
+
+
+def stage_psf():
+    rng = np.random.default_rng(7951)
+    nw, gamma, d = 64, 3.0, 8.0
+    sig_ch = C.E_A * np.sqrt(1 / (4 * np.pi * gamma)) / 2.0
+    w, SL, SD = X.band_pair(nw, d, gamma)
+    iL = int(np.argmax(SL))
+    rows = []
+    for sM in (0.0, 0.5, 1.0, 2.0, 4.0):
+        Hs = C.H_gauss(sM)
+        blur = lambda a: C.apply(a, Hs)
+        for cv in (0.0, 0.5, 1.0, 2.0):
+            for xi in ((2.0,) if cv == 0 else (1.0, 2.0, 4.0)):
+                for rep in range(10):
+                    c = C.islands(4, 0.25, rng); e = C.E_A * c
+                    G = X.hotspot_field(cv, xi, rng)
+                    cL, cD = (1 + e) / 2, (1 - e) / 2
+                    aL, aD = blur(G * cL), blur(G * cD)
+                    I = aL[..., None] * SL + aD[..., None] * SD + sig_ch * rng.standard_normal((C.L, C.L, nw))
+                    est, cp, cm = _readouts(I, SL, SD, iL)
+                    eb, Gb = blur(e), blur(G)
+                    R0 = blur(G * e) / blur(G)                      # noiseless ratio: enhancement-weighted average
+                    r = {"sM": sM, "cv": cv, "xi_G": xi, "rep": rep,
+                         "ratio_bias_rel": float(np.sqrt(np.mean((R0 - eb) ** 2)) / np.std(eb)) if sM > 0 or cv > 0 else 0.0,
+                         "ratio_noiseless_c2_eb": C.corr2(R0, eb)}
+                    for nm, x in est.items():
+                        r[nm] = {"ap": C.ap(c, x), "c2_e": C.corr2(x, e), "c2_eb": C.corr2(x, eb),
+                                 "c2_G": C.corr2(x, Gb) if cv > 0 else 0.0}
+                    rows.append(r)
+            print("psf sM", sM, "cv", cv)
+    dump("ext_psf.json", {"nw": nw, "gamma": gamma, "delta": d, "sigma_channel": sig_ch, "smooth": SM_SPEC,
+                          "rows": rows})
+
+
+# ===================================================================================================== templates (v1.2)
+def stage_templates():
+    """Analyst templates: S_L, S_D split by delta_a = 2 (HWHM 3), centred at w0. Truth is either identical spectra
+    (no chiral information, the null) or the templates themselves (genuine contrast), each with one nuisance."""
+    rng = np.random.default_rng(7962)
+    nw, gamma, da = 64, 3.0, 2.0
+    sig_ch = C.E_A * np.sqrt(1 / (4 * np.pi * gamma)) / 2.0
+    w, SL, SD = X.band_pair(nw, da, gamma)
+    w0 = (nw - 1) / 2
+    iL = int(np.argmax(SL))
+    smooth_field = lambda xi: (lambda g: (g - g.mean()) / g.std())(
+        ndimage.gaussian_filter(rng.standard_normal((C.L, C.L)), xi, mode="wrap"))
+    peak = 1 / (np.pi * gamma)
+
+    def cube(e, G, shift, slope, genuine):
+        # per-pixel band centres; shift (channels) moves both bands, slope adds a linear background
+        off = np.zeros((C.L, C.L)) + shift
+        half = da / 2 if genuine else 0.0
+        WL = X.lorentz(w[None, None, :], (w0 - half + off)[..., None], gamma)
+        WD = X.lorentz(w[None, None, :], (w0 + half + off)[..., None], gamma)
+        cL, cD = (1 + e) / 2, (1 - e) / 2
+        I = G[..., None] * (cL[..., None] * WL + cD[..., None] * WD)
+        I = I + slope[..., None] * ((w - w0) / (nw / 2))[None, None, :]
+        return I + sig_ch * rng.standard_normal(I.shape)
+
+    cases = [("none", 0.0)] + [("hotspots", 1.0)] + [("offset_hotspots", a) for a in (0.05, 0.1, 0.2)] + \
+            [("shift_field", a) for a in (0.05, 0.1, 0.2)] + [("sloped_background", a) for a in (0.02, 0.05, 0.1)]
+    rows = []
+    for kind, a in cases:
+        for genuine in (False, True):
+            for rep in range(10):
+                c = C.islands(4, 0.25, rng); e = C.E_A * c
+                Z0 = np.zeros((C.L, C.L)); G = np.ones((C.L, C.L)); nuis = None
+                shift, slope = Z0, Z0
+                if kind == "hotspots":
+                    G = X.hotspot_field(1.0, 2.0, rng); nuis = G
+                elif kind == "offset_hotspots":
+                    G = X.hotspot_field(1.0, 2.0, rng); nuis = G; shift = Z0 + a * gamma
+                elif kind == "shift_field":
+                    nuis = smooth_field(4.0); shift = a * gamma * nuis
+                elif kind == "sloped_background":
+                    nuis = smooth_field(4.0); slope = a * peak * nuis
+                I = cube(e, G, shift, slope, genuine)
+                est, cp, cm = _readouts(I, SL, SD, iL)
+                r = {"kind": kind, "strength": a, "genuine": genuine, "rep": rep}
+                for nm in ("difference", "difference_smoothed", "ratio_smoothed"):
+                    x = est[nm]
+                    r[nm] = {"ap": C.ap(c, x), "c2_e": C.corr2(x, e),
+                             "c2_nuis": C.corr2(x, nuis) if nuis is not None else 0.0, "sd": float(np.std(x))}
+                r["c2_cm_cp"] = C.corr2(cm, cp)
+                rows.append(r)
+        print("templates", kind, a)
+    dump("ext_templates.json", {"nw": nw, "gamma": gamma, "delta_templates": da, "sigma_channel": sig_ch,
+                                "smooth": SM_SPEC, "rows": rows})
+
 
 
 if __name__ == "__main__":
