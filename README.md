@@ -8,9 +8,13 @@ Code, results and manuscript for
 > and finite-resolution measurement" up to v1.1.0).
 
 Archived on Zenodo (concept DOIs resolve to the latest version): code and data
-https://doi.org/10.5281/zenodo.25110557 (v1.2.1: https://doi.org/10.5281/zenodo.25125834; v1.1.0:
+https://doi.org/10.5281/zenodo.25110557 (v1.2.2: https://doi.org/10.5281/zenodo.25125834; v1.1.0:
 https://doi.org/10.5281/zenodo.25110823; v1.0.0:
 https://doi.org/10.5281/zenodo.25110558), manuscript preprint https://doi.org/10.5281/zenodo.25110554.
+
+## v1.2.2
+
+Language edit of the manuscript (Rubriq), merged selectively; corrected the extension runtime stated in Methods (6 min 25 s). Code and results unchanged.
 
 ## v1.2.1
 

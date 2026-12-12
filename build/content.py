@@ -9,7 +9,7 @@ AFFIL = "Independent Researcher, Northbrook, Illinois 60062, USA"
 EMAIL = "sandler.leon@gmail.com"
 ORCID = "0009-0007-4584-808X"
 CODE_DOI = "10.5281/zenodo.25125834"
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 EXT_RUNTIME = "6 min 25 s"
 GITHUB = "https://github.com/sandlerleon/chiral-adsorption-domains"
 ARTICLE_TYPE = "Article"
@@ -18,7 +18,7 @@ SPECIAL_TOPIC = "Special Topic: Emerging Frontiers in Surface Spectroscopy and M
 ABSTRACT = (
     "Two chiral surfaces can carry identical distributions of enantioselective adsorption energies, hence the same "
     "equilibrium enantiomeric excess, yet arrange their selective sites as islands, dispersed sites, ribbons or "
-    "networks. We ask when surface spectroscopy and microscopy can recover this arrangement, and when apparent "
+    "networks. We ask when surface spectroscopy and microscopy can recover this arrangement and when apparent "
     "structure comes instead from transport, blurring or heterogeneous enhancement. For selection at entry followed "
     "by enantiomer-independent transport, the local enantiomeric excess is the site map filtered by the Laplace "
     "transform of the residence-time distribution; kinetic Monte Carlo confirms this for anisotropic hopping, where "
@@ -27,9 +27,9 @@ ABSTRACT = (
     "whether smoothing helps in 1322 of 1330 conditions; a spectral rule frozen beforehand never lost to the "
     "unprocessed map on six independent families, although correlated noise removed its advantage. For vibrational "
     "intensity mapping, the model identifies the difference spectrum of distinguishable adsorbed states as the "
-    "carrier of local contrast: with identical spectra, precision fell to chance while enhancement hotspots "
-    "produced domain-like maps, and for weakly split bands a spatially varying band shift mimicked enantiomeric "
-    "excess. A case study of cysteine on Au(110)-(1 × 2) gives barrier and temperature windows for scanning "
+    "carrier of local contrast: with identical spectra, precision fell to chance, whereas enhancement hotspots "
+    "produced domain-like maps, and for weakly split bands, a spatially varying band shift mimicked enantiomeric "
+    "excess. A case study of cysteine on Au(110)-(1 × 2) provides barrier and temperature windows for scanning "
     "tunneling, tip-enhanced Raman and nanoscale infrared mapping. At molecular resolution, winding numbers separate "
     "domain walls from disclinations. Persistent homology with spatial matching recovers island components in place "
     "(recall 0.81, precision 0.92) but mostly not network loops; the stability bound guaranteed survival in 9 of 405 "
@@ -52,8 +52,8 @@ h1("I. INTRODUCTION")
 p("Chiral crystal surfaces adsorb the two enantiomers of a molecule with different free energies, and the selectivity "
   "is concentrated at steps, kinks and other sites of low symmetry.[@hazen2001,hazensholl2003,sholl2001,power2002] "
   "Molecular-resolution imaging has made the spatial side of this chemistry visible: scanning tunneling microscopy "
-  "(STM) resolves the handedness of individual adsorbates and of their assemblies,[@kuhnle2002,lorenzo2000,raval2009,ernst2012] "
-  "tip-enhanced Raman spectroscopy (TERS) maps vibrational signatures with nanometer and even sub-nanometer "
+  "(STM) resolves the handedness of individual adsorbates and their assemblies,[@kuhnle2002,lorenzo2000,raval2009,ernst2012] "
+  "tip-enhanced Raman spectroscopy (TERS) maps vibrational signatures with nanometer and even subnanometer "
   "resolution,[@stockle2000,zhang2013,lee2019] nanoscale infrared methods reach tens of "
   "nanometers,[@huth2012,dazzi2017] and chiral second-order nonlinear spectroscopies report the handedness of an "
   "interface over an optical spot.[@shen1989,petralli1993,belkin2005] Questions about chiral surfaces, from "
@@ -62,20 +62,20 @@ p("Chiral crystal surfaces adsorb the two enantiomers of a molecule with differe
   "rather than of averages.")
 p("A map, however, is not the surface. Between the intrinsic arrangement of selective sites and a measured image stand "
   "at least three operations: molecules move before they are observed or react, the instrument has a finite "
-  "point-spread function, and the detector adds noise. Postprocessing then adds a fourth, usually some smoothing. "
+  "point-spread function, and the detector adds noise. Postprocessing then adds a fourth step, usually some smoothing. "
   "Each operation removes spatial information, and they do not remove the same information. This paper asks a "
-  "concrete question: if two surfaces share the same multiset of local adsorption energies, and hence the same "
-  "equilibrium enantiomeric excess (ee), but arrange their selective sites differently, which features of the "
+  "concrete question: if two surfaces share the same multiset of local adsorption energies and hence the same "
+  "equilibrium enantiomeric excess (ee) but arrange their selective sites differently, which features of the "
   "arrangement can still be recovered after transport and measurement, and by what processing? Put more sharply: "
   "when can spatially resolved surface spectroscopy and microscopy recover genuine molecular organization, and when "
   "do apparent structures arise instead from transport, instrumental blurring or heterogeneous signal enhancement?")
-p("Three descriptions of the arrangement are used, because they answer different questions. The first is spectral: "
+p("Three descriptions of the arrangement are used because they answer different questions. The first is spectral: "
   "the arrangement determines the spatial power spectrum of the site map, of which the global ee is only the "
   "zero-wavenumber component. The second is orientational: at molecular resolution, the orientations of the adsorbates "
   "carry the handedness of their domains, and local order parameters from directional statistics[@mardia2000] "
   "distinguish domains, domain walls and defects. The third is topological: connected components and loops of the "
   "selective set, followed over all thresholds by persistent homology,[@edelsbrunner2002,cohensteiner2007] and winding "
-  "numbers of the orientation field.[@mermin1979,chaikin1995] The contributions are: (i) a derivation of the transport "
+  "numbers of the orientation field.[@mermin1979,chaikin1995] The contributions are as follows: (i) a derivation of the transport "
   "transfer function for selection at entry followed by enantiomer-independent transport, verified by kinetic Monte "
   "Carlo (KMC), with its extension to anisotropic hopping and its temperature dependence, and the scope of the "
   "complementary equilibrium statement; (ii) closed-form linear recoverability, an information bound and a criterion "
@@ -101,15 +101,14 @@ p("Each ingredient has precedents. Screened diffusion and residence-time argumen
 # =====================================================================================================================
 h1("II. THEORY")
 h2("A. Independent-site baseline")
-p("Let ΔE_{i} be the difference between the adsorption free energies of enantiomers A and B at site *i*, positive when "
+p("Let ΔE_{i} be the difference between the adsorption free energies of enantiomers A and B at site *i*, which is positive when "
   "A is favored. A site in equilibrium with a racemic solution holds an adsorbed population with local enantiomeric excess")
 eq("e_{i} = tanh(ΔE_{i} / 2k_{B}T),", "ee_site")
 p("and the adsorbed layer as a whole has")
 eq("ee_{ads} = Σ_{i} n_{i}e_{i} / Σ_{i} n_{i},", "ee_ads")
-p("with n_{i} the occupancy of site *i* (equal occupancy is assumed throughout). Equation ([#ee_ads]) is invariant under any "
-  "permutation of the sites, so two surfaces with the same multiset of energies have the same ee_{ads} however the sites "
-  "are arranged. At T = 298 K a uniform surface with ΔE = 10, 20 or 30 meV has e = 0.192, 0.371 or 0.526. Gaussian "
-  "disorder of standard deviation σ_{χ} lowers ee_{ads} only at second order, ee_{ads} ≈ tanh *a* − (σ_{χ}/2k_{B}T)^{2} "
+p("where n_{i} is the occupancy of site *i* (equal occupancy is assumed throughout). Equation ([#ee_ads]) is invariant under any "
+  "permutation of the sites, so two surfaces with the same multiset of energies have the same ee_{ads}; however, the sites "
+  "are arranged. At T = 298 K, a uniform surface with ΔE = 10, 20 or 30 meV has e = 0.192, 0.371 or 0.526, respectively. Gaussian disorder with standard deviation σ_{χ} lowers ee_{ads} only at second order, ee_{ads} ≈ tanh *a* − (σ_{χ}/2k_{B}T)^{2} "
   "sech^{2} *a* tanh *a* with *a* = ΔĒ/2k_{B}T; at ΔĒ = 20 meV, σ_{χ} = 16 meV lowers ee_{ads} from 0.371 to 0.344. The "
   "global ee is thus a weak witness of disorder and no witness of arrangement, which motivates the spatial descriptions "
   "that follow.")
@@ -123,10 +122,10 @@ p("On an *L* × *L* periodic lattice with unit spacing and *N* = *L*^{2} sites, 
   "below |**k**| ≈ 1/ξ_{c}.")
 h2("C. Transport: selection at entry, enantiomer-independent migration")
 p("Consider molecules that arrive at a uniform rate *J* per site, acquire their handedness at the site of entry, with "
-  "probability (1 + e_{i})/2 of being A, then migrate without further discrimination with surface diffusion coefficient "
+  "probability (1 + e_{i})/2 of being A, then migrate without further discrimination with a surface diffusion coefficient "
   "*D*,[@barth2000,alanissila2002] and leave (desorb or react) with a residence-time distribution of mean τ. The "
   "assumption is physical for enantioselective sticking or for products formed at selective sites that then migrate; "
-  "what it excludes is re-selection along the path. With δ = ρ_{A} − ρ_{B} and exponential residence, the steady state "
+  "what it excludes is reselection along the path. With δ = ρ_{A} − ρ_{B} and exponential residence, the steady state "
   "satisfies")
 eq("0 = D∇^{2}δ − δ/τ + J e(**r**),", "pde")
 p("while the total density ρ_{A} + ρ_{B} = *J*τ is uniform. The local ee of the adsorbed population, "
@@ -143,7 +142,7 @@ p("where φ(*t*) is the survival function of the residence time normalized to un
   "both. A fixed residence time τ gives a Gaussian kernel, exp(−ℓ^{2}k^{2}), for released molecules. Two consequences "
   "are exact. First, H_{D}(0) = 1, so transport preserves the global ee for any arrangement and any residence-time "
   "distribution. Second, the shape of the kernel is a measurable property of the kinetics, not a free modeling choice. "
-  "On a curved or faceted surface the Fourier modes are replaced by eigenfunctions ψ_{n} of the Laplace–Beltrami "
+  "On a curved or faceted surface, the Fourier modes are replaced by eigenfunctions ψ_{n} of the Laplace–Beltrami "
   "operator, −Δ_{Σ}ψ_{n} = λ_{n}ψ_{n}, and the same derivation gives e^{loc} = Σ_{n} a_{n}ψ_{n}/(1 + ℓ^{2}λ_{n}) for "
   "e = Σ_{n} a_{n}ψ_{n}, so the analysis below carries over with λ_{n} in place of k^{2}.")
 p("The blurring is a nonequilibrium effect, and the complementary statement has a precise scope. Within the "
@@ -160,17 +159,16 @@ eq("H_{D}(**k**) = 1/(1 + ℓ_{∥}^{2}k_{∥}^{2} + ℓ_{⊥}^{2}k_{⊥}^{2}), 
 p("For selective ribbons of period *p* that run along the fast axis, the fundamental mode k_{⊥} = 2π/*p* keeps the "
   "fraction")
 eq("Q_{1} = exp(−2π^{2}s_{M}^{2}/p^{2}) / (1 + 4π^{2}ℓ_{⊥}^{2}/p^{2})", "Q1")
-p("of its amplitude after transport and a Gaussian probe of rms width s_{M}; ℓ_{∥} does not enter. Without blur a ribbon "
+p("of its amplitude after transport and a Gaussian probe of rms width s_{M}; ℓ_{∥} does not enter. Without blur, a ribbon "
   "array keeps half its fundamental amplitude only for *p* ≥ 2πℓ_{⊥}. Ribbons running across the fast axis are "
-  "filtered by ℓ_{∥} instead, so the orientation of a pattern relative to the fast axis sets how much of it survives. Half-amplitude retention is a transport criterion, not a detection threshold, which also depends on noise and spectral contrast [Eqs. ([#rhoW]) and ([#Geff])]. "
+  "filtered by ℓ_{∥} instead, so the orientation of a pattern relative to the fast axis determines how much of it survives. Half-amplitude retention is a transport criterion, not a detection threshold, which also depends on noise and spectral contrast [Eqs. ([#rhoW]) and ([#Geff])]. "
   "Second, both lengths depend on temperature. With D = D_{0}exp(−E_{diff}/k_{B}T) and τ = τ_{0}exp(E_{des}/k_{B}T),")
 eq("ℓ = (D_{0}τ_{0})^{1/2} exp[(E_{des} − E_{diff})/2k_{B}T],", "ellT")
 p("so that ℓ *decreases* with temperature whenever E_{des} > E_{diff}, the usual case: heating shortens the residence "
   "faster than it speeds hopping. The opposite trend appears when the observation or reaction window t_{obs}, rather "
   "than desorption, ends the residence. For molecules deposited at a constant rate during t_{obs} and lost with "
   "lifetime τ, the residence-age weight in Eq. ([#subord]) is proportional to exp(−t/τ) on [0, t_{obs}], and "
-  "ℓ^{2} = D⟨t⟩ with ⟨t⟩ = τ − t_{obs}/[exp(t_{obs}/τ) − 1]. Then ℓ grows with T while τ ≫ t_{obs}, because only hopping "
-  "is activated, and falls once desorption competes with the observation time; the transport length has a maximum "
+  "ℓ^{2} = D⟨t⟩ with ⟨t⟩ = τ − t_{obs}/[exp(t_{obs}/τ) − 1]. Then, ℓ grows with T while τ ≫ t_{obs} because only hopping is activated and falls once desorption competes with the observation time; the transport length has a maximum "
   "between the two regimes.")
 h2("D. Measurement, linear recoverability and information")
 p("The measured map is taken to be a signal linear in the local ee, observed through a point-spread function of rms "
@@ -187,7 +185,7 @@ p("It is maximized by the Wiener filter F_{W} = S H/(S H^{2} + σ^{2}),[@wiener1
 eq("ρ_{W}^{2} = Σ_{**k**≠0} [S^{2}H^{2}/(S H^{2} + σ^{2})] / Σ_{**k**≠0} S.", "rhoW")
 p("Because the linear minimum-mean-square-error estimator depends on second moments only, Eq. ([#rhoW]) is exact for the best "
   "shift-invariant linear estimate of any stationary arrangement, binary or continuous. A complementary, nonlinear "
-  "limit is the mutual information between arrangement and measurement. For a Gaussian input with spectrum S,")
+  "limit is the mutual information between the arrangement and the measurement. For a Gaussian input with spectrum S,")
 eq("I_{G} = (1/2N) Σ_{**k**≠0} log_{2}[1 + S H^{2}/σ^{2}]  bits per site,", "IG")
 p("and since a Gaussian input maximizes the mutual information of an additive Gaussian channel for a given input "
   "covariance,[@cover2006] I_{G} bounds the information that any processing can extract about the arrangement of a "
@@ -202,32 +200,28 @@ p("where ⟨k^{2}⟩_{*w*} = Σ *w*k^{2}/Σ *w*. Smoothing improves the map if t
   "arrangement alone: dispersed sites that transport or the instrument has already blurred have a low-pass SH and "
   "benefit from smoothing.")
 h2("E. Spectroscopic readout: identifiability and enhancement hotspots")
-p("Equation ([#meas]) assumes a signal linear in the local ee. In a vibrational map (TERS, SERS or nano-IR) the measured "
+p("Equation ([#meas]) assumes a signal linear in the local ee. In a vibrational map (TERS, SERS or nano-IR), the measured "
   "quantity at each pixel is a spectrum,")
 eq("I(**r**, ω) = P_{s}G(**r**)[c_{L}(**r**)S_{L}(ω) + c_{D}(**r**)S_{D}(ω)] + η(**r**, ω),", "spec")
-p("where c_{L,D} = (1 ± e^{loc})/2 are the local fractions of the two enantiomers, S_{L,D} their area-normalized "
-  "spectra in the adsorbed state, P_{s} an overall scale, G(**r**) ≥ 0 the local field enhancement of the tip or "
-  "substrate, and η white noise of variance σ_{ω}^{2} per spectral channel. With S_{±} = (S_{L} ± S_{D})/2 the signal is "
-  "P_{s}G(S_{+} + e^{loc}S_{−}): in this intensity model only S_{−} carries the ee. Per-pixel least squares in the basis (S_{+}, S_{−}) returns "
+p("where c_{L,D} = (1 ± e^{loc})/2 are the local fractions of the two enantiomers, S_{L,D} are their area-normalized spectra in the adsorbed state, P_{s} is an overall scale, G(**r**) ≥ 0 is the local field enhancement of the tip or "
+  "substrate, and η is white noise of variance σ_{ω}^{2} per spectral channel. With S_{±} = (S_{L} ± S_{D})/2, the signal is "
+  "P_{s}G(S_{+} + e^{loc}S_{−}): in this intensity model, only S_{−} carries the ee. Per-pixel least squares in the basis (S_{+}, S_{−}) returns "
   "the coefficient P_{s}Ge^{loc} with noise variance σ_{ω}^{2}[(A^{T}A)^{−1}]_{−−}, A = (S_{+}, S_{−}). For two "
-  "Lorentzian bands of half-width γ split by δ, S_{+} is even and S_{−} odd about the band center, so the two are "
-  "orthogonal and the effective contrast-to-noise ratio is")
+  "Lorentzian bands of half-width γ split by δ, S_{+} is even and S_{−} is odd about the band center, so the two are orthogonal, and the effective contrast-to-noise ratio is")
 eq("Γ_{eff} = e_{a}P_{s}G‖S_{−}‖/σ_{ω},  ‖S_{−}‖^{2} = (1/4πγ) δ^{2}/(δ^{2} + 4γ^{2}),", "Geff")
 p("which replaces Γ in Eqs. ([#rhoW]) and ([#IG]). Two consequences are exact. First, enantiomers adsorbed on achiral "
   "sites and probed with an achiral field have identical spectra by symmetry: S_{−} = 0, Γ_{eff} = 0, and no processing "
   "can recover the arrangement. A spectral difference requires a diastereomeric environment (an intrinsically chiral "
-  "site such as a kink,[@kuhnle2006] a chiral co-adsorbate or a chirally functionalized tip) or a chiroptical "
-  "observable such as Raman optical activity or chiral sum-frequency generation,[@barron2004,belkin2005] and for "
-  "diastereomeric splitting the recoverable signal grows as δ^{2}/(δ^{2} + 4γ^{2}). Second, a nonuniform enhancement "
+  "site such as a kink,[@kuhnle2006] a chiral coadsorbate or a chirally functionalized tip) or a chiroptical "
+  "observable such as Raman optical activity or chiral sum-frequency generation,[@barron2004,belkin2005] and for diastereomeric splitting, the recoverable signal grows as δ^{2}/(δ^{2} + 4γ^{2}). Second, a nonuniform enhancement "
   "multiplies both channels. A single-band map and the unmixed difference coefficient P_{s}Ge^{loc} both carry the "
   "enhancement pattern. The ratio of the difference to the sum coefficient cancels G exactly only when the probe "
-  "resolves single sites. With a point-spread function h_{M} the two coefficients are h_{M} ⊗ (Ge^{loc}) and "
+  "resolves single sites. With a point-spread function h_{M}, the two coefficients are h_{M} ⊗ (Ge^{loc}) and "
   "h_{M} ⊗ G, so their ratio is an enhancement-weighted local average of e^{loc}, not h_{M} ⊗ e^{loc}, and its noise "
   "grows as 1/G. The sum coefficient is a pure map of P_{s}G only under the assumptions of Eq. ([#spec]), equal total "
-  "occupancy and spectra that do not change across the surface; in measured maps it also carries occupancy and "
+  "occupancy and spectra that do not change across the surface; in measured maps, it also carries occupancy and "
   "structure. A third consequence concerns imperfect templates. For weakly split bands, δ ≲ γ, "
-  "S_{−} ≈ (δ/2)dS_{+}/dω, so a local shift Δ of both bands projects onto the difference coefficient as an apparent "
-  "ee of about 2Δ/δ, which no ratio removes. Site enhancements in surface-enhanced Raman scattering span orders of magnitude,[@fang2008] so we describe "
+  "S_{−} ≈ (δ/2)dS_{+}/dω, so a local shift Δ of both bands projects onto the difference coefficient as an apparent ee of approximately 2Δ/δ, which no ratio removes. Site enhancements in surface-enhanced Raman scattering span orders of magnitude,[@fang2008] so we describe "
   "the enhancement by its coefficient of variation CV(G), or the uniformity U_{G} = 1/[1 + CV(G)].")
 h2("F. Orientational order at molecular resolution")
 p("When individual adsorbates are resolved, a second channel becomes available: their orientations. Chiral adlayers "
@@ -241,7 +235,7 @@ p("For libration that is wrapped-normal with standard deviation σ_{θ}, the ens
   "the von Mises concentration κ with I_{1}(κ)/I_{0}(κ) = R defines the information held in the local order,")
 eq("H_{χ} = ln 2π − [ln(2πI_{0}(κ)) − κI_{1}(κ)/I_{0}(κ)]  nats per molecule,", "Hchi")
 p("the entropy deficit relative to uniformly random orientations. It is a statistical, not a thermodynamic, entropy, "
-  "and as a monotone function of R it adds units rather than new ranking information; for feature vectors on "
+  "and as a monotone function of R, it adds units rather than new ranking information; for feature vectors on "
   "S^{*d*−1} the ratio I_{*d*/2}(κ)/I_{*d*/2−1}(κ) replaces I_{1}/I_{0}.[@banerjee2005] Low R does not distinguish a "
   "domain wall from a topological defect. The winding number of ψ = pθ around each elementary plaquette,")
 eq("q = (1/2πp) Σ_{plaquette} wrap(ψ_{j+1} − ψ_{j}),", "wind")
@@ -256,7 +250,7 @@ p("For a field *f* on the lattice, the superlevel sets {*f* ≥ α} change their
   "of two fields on the same lattice obey the stability theorem[@cohensteiner2007]")
 eq("d_{B}(D(f), D(g)) ≤ ‖f − g‖_{∞},", "stab")
 p("so every intrinsic feature is guaranteed a partner in the estimate if ‖ê − e‖_{∞} < e_{a}/2. For the noise-free "
-  "transported and blurred field the worst case is ‖h ⊗ e − e‖_{∞} ≤ e_{a}[1 − K(0)], with K(0) the weight of the "
+  "transported and blurred field, the worst case is ‖h ⊗ e − e‖_{∞} ≤ e_{a}[1 − K(0)], with K(0) the weight of the "
   "combined kernel at its own site; for exponential transport K(0) = 0.254, 0.094 and 0.031 at ℓ = 1, 2 and 4, so the "
   "guarantee is lost by ℓ ≈ 1 even before noise is added. Section IV F tests whether this sufficient condition is also a "
   "useful predictor.")
@@ -264,11 +258,11 @@ p("so every intrinsic feature is guaranteed a partner in the estimate if ‖ê �
 # =====================================================================================================================
 h1("III. METHODS")
 p("All calculations use a 128 × 128 periodic square lattice with unit site spacing. Selective sites have ΔE = 30 meV "
-  "(e_{a} = 0.526) and the others ΔE = 0. Arrangements with an exactly fixed number of selective sites were generated "
+  "(e_{a} = 0.526), and the others have ΔE = 0. Arrangements with an exactly fixed number of selective sites were generated "
   "from a Gaussian random field smoothed with a Gaussian of width ξ: islands take the top fraction φ of the field, "
   "networks take the band of fraction φ around its zero level set, and ξ = 0 gives random (dispersed) placement. The "
   "measured 1/e correlation lengths ξ_{c} of the island maps are 0.63, 1.34, 2.85, 5.75 and 11.4 sites for ξ = 0, 1, 2, 4 "
-  "and 8. Ensemble spectra S were averaged over 16–32 realizations.")
+  "and 8, respectively. Ensemble spectra S were averaged over 16–32 realizations.")
 p("*Kinetic Monte Carlo.* The entry-selection model of Sec. II C was simulated directly.[@voter2007] Each of "
   "2 × 10^{5} molecules carries its handedness from its site of entry, hops to a random nearest neighbor with probability "
   "0.5 per step and leaves with probability p_{d} = 0.5/(4ℓ^{2} + 0.5) per step, after which a new molecule enters at a "
@@ -307,40 +301,39 @@ p("*Topology.* Superlevel persistence was computed on periodic cubical complexes
   "three geometries with 4096 selective sites each (islands and networks at ξ = 4, dispersed), ℓ = 0–3, s_{M} = 0–2, "
   "Γ = 2, 4, 8 and three realizations (405 maps). The Wiener estimate was mapped onto the intrinsic scale by a "
   "least-squares affine fit (an oracle step used only to test Eq. ([#stab])); intrinsic features were counted as recovered "
-  "by the number of estimate features with persistence above e_{a}/2, and, as a sensitivity check, above e_{a}/4 and "
+  "by the number of estimate features with persistence above e_{a}/2 and, as a sensitivity check, above e_{a}/4 and "
   "3e_{a}/4. Counts do not show whether the recovered features are the right ones, so components were also matched "
   "spatially: the intrinsic selective set and the estimate thresholded at e_{a}/2 were labeled with periodic "
   "connectivity, and a component counted as matched when its intersection-over-union (IoU) with some component of the "
   "other map was at least 0.5. Recall is the fraction of intrinsic components matched, precision the fraction of "
   "estimated components matched, and the same scores for components of the complement measure the recovery of holes "
-  "(324 new maps: ℓ = 0, 1, 2 and 3, otherwise the same design).")
-p("*Extensions.* Anisotropic transport was checked by KMC with ℓ_{x} = 3, ℓ_{y} = 1 (islands, ξ = 4; two replicates of "
+  "(324 new maps: ℓ = 0, 1, 2 and 3; otherwise the same design).")
+p("*Extensions.* Anisotropic transport was checked by KMC with ℓ_{x} = 3 and ℓ_{y} = 1 (islands, ξ = 4; two replicates of "
   "2 × 10^{5} molecules, 4000 steps). Ribbon arrays had width *p*/4 and period *p* = 8, 16 or 32 (fill factor 1/4, "
-  "the same as the islands), with and without 20% of the ribbons missing. For matched-energy comparisons the "
+  "the same as the islands), with and without 20% of the ribbons missing. For matched-energy comparisons, the "
   "geometric-mean transport length was held at 2 sites while A_{D} varied from 1 to 100, with s_{M} = 1 and Γ = 2. The "
   "spectroscopic maps used Eq. ([#spec]) with 64 spectral channels, Lorentzian bands of half-width γ = 3 channels split "
   "by δ = 0–24 channels, islands (ξ = 4, φ = 0.25) and noise chosen so that Γ_{eff} → 2 for well-separated bands with "
   "G = 1. Enhancement fields were log-normal with mean 1, correlation length 2 sites and CV(G) = 0–2. Three readouts were "
   "compared: the intensity at the L band maximum (single band), the unmixed difference coefficient, and the ratio of "
   "difference to sum coefficients (sum floored at 0.05), each also after Gaussian smoothing of width 1.5 sites (for the "
-  "ratio, both coefficients smoothed before division). At δ = 0 the pseudoinverse returns c_{−} ≡ 0, so AP was "
+  "ratio, both coefficients smoothed before division). At δ = 0, the pseudoinverse returns c_{−} ≡ 0, so AP was "
   "evaluated after breaking the ties with random perturbations of order 10^{−12}, which ranks the sites at random. Two "
-  "further experiments (stages psf and templates, added in this version) used the same model. In the first, the "
-  "probe blurred the two weighted fields h_{M} ⊗ (Gc_{L}) and h_{M} ⊗ (Gc_{D}) before noise was added and the spectra "
+  "further experiments (stages psf and templates) used the same model. First, the probe blurred the two weighted fields h_{M} ⊗ (Gc_{L}) and h_{M} ⊗ (Gc_{D}) before noise was added, and the spectra "
   "were unmixed, with s_{M} = 0, 0.5, 1, 2 and 4 sites, CV(G) = 0, 0.5, 1 and 2, hotspot correlation lengths ξ_{G} = 1, "
-  "2 and 4 sites, δ = 8 and ten realizations per condition (530 maps). In the second, the analyst's templates were "
+  "2 and 4 sites, δ = 8 and ten realizations per condition (530 maps). Second, the analyst's templates were "
   "split by δ_{a} = 2 channels (δ_{a}/γ = 2/3) while the true spectra were either identical (no chiral information) "
   "or equal to the templates (genuine contrast), with one nuisance at a time: hotspots (CV(G) = 1); a uniform offset "
   "of both bands by 0.05γ, 0.1γ or 0.2γ together with hotspots; a smooth field of band shifts (correlation length 4 "
   "sites, rms 0.05γ, 0.1γ or 0.2γ); or a linear background whose amplitude at the band edges varied smoothly across "
-  "the surface (rms 2%, 5% or 10% of the band peak); ten realizations each (220 maps). Finally, the frozen scorers were applied, after the frozen test "
-  "and outside it, to the six test families at Γ = 1, ℓ = 1, s_{M} = 0 with four noise models of equal variance: white; "
+  "the surface (rms 2%, 5% or 10% of the band peak), with ten realizations each (220 maps). Finally, the frozen scorers were applied, after the frozen test "
+  "and outside it, to the six test families at Γ = 1, ℓ = 1 and s_{M} = 0 with four noise models of equal variance: white; "
   "spatially correlated (white noise filtered by a Gaussian of width 1.5 sites); signal-dependent (variance "
   "proportional to 0.2 + |y|/e_{a}); and scan-line drift (half the variance as a random offset per scan line). The noise "
   "variance supplied to the scorers was estimated from two repeat scans, as before. All code and results are in the "
   "supplementary material and are archived on Zenodo.[@code2026] On one desktop CPU (Intel Core i7-4770, 3.4 GHz; "
-  "Python 3.11.9) the original stages ran in 9 min 57 s, and a clean rerun reproduced all of their result files exactly "
-  "apart from timestamps; the extension stages ran in 4 min 20 s.")
+  "Python 3.11.9), the original stages ran in 9 min 57 s, and a clean rerun reproduced all of their result files exactly "
+  "apart from timestamps; the extension stages ran in 6 min 25 s.")
 
 # =====================================================================================================================
 h1("IV. RESULTS")
@@ -359,17 +352,17 @@ fig("Fig1_arrangement.png",
     "(16 realizations each). The global ee is the k = 0 component, common to all; the arrangement is the distribution of "
     "the same variance over k ≠ 0.")
 h2("B. Transport: kinetic Monte Carlo versus Eq. ([#HD])")
-p("The KMC maps agree with the analytic filter within sampling noise (Fig. 2). For ℓ = 1, 2 and 4 the rms difference "
+p("The KMC maps agree with the analytic filter within sampling noise (Fig. 2). For ℓ = 1, 2 and 4, the rms difference "
   "between the KMC local ee and Eq. ([#HD]) was 0.0059, 0.0072 and 0.0081, against replicate sampling noise of 0.0060, "
-  "0.0073 and 0.0082, leaving no detectable model error (R^{2} = 0.999, 0.998, 0.995). The transfer functions measured "
+  "0.0073 and 0.0082, leaving no detectable model error (R^{2} = 0.999, 0.998 and 0.995). The transfer functions measured "
   "from the KMC maps lie on 1/(1 + 4ℓ^{2}λ_{**k**}), and the fixed-residence simulation lies on the Gaussian form "
   "(rms difference 0.0161 against noise 0.0163). The global mean was preserved (0.1314 before, 0.1314, 0.1314 and 0.1311 "
   "after).")
 p("The kernel shape matters at equal mean-square displacement. The exponential-residence kernel keeps a weight "
-  "K(0) = 0.094 on the site of entry at ℓ = 2, against 0.020 for the Gaussian, and has a heavier tail [Fig. 2(e)]. "
+  "K(0) = 0.094 on the site of entry at ℓ = 2, against 0.020 for the Gaussian kernel, and has a heavier tail [Fig. 2(e)]. "
   "Contrast survival, the fraction of sites with e^{loc} ≥ 0.2,[@stauffer1994] therefore depends on more than ℓ. "
   "Dispersed sites keep F_{surv} = 0.20 at ℓ = 1 with exponential residence but only 0.074 with a fixed residence time, "
-  "whereas domains with ξ = 8 at ℓ = 12 keep 0.22 and 0.16 [Fig. 2(f)]. For compact domains F_{surv} first rises "
+  "whereas domains with ξ = 8 at ℓ = 12 keep 0.22 and 0.16 [Fig. 2(f)]. For compact domains, F_{surv} first rises "
   "slightly above φ = 0.25, because sampling fills concave boundaries, before it falls once ℓ approaches the domain size.")
 fig("Fig2_transport.png",
     "FIG. 2. Transport by entry selection and enantiomer-independent migration. (a) Intrinsic e (islands, ξ = 4). (b) "
@@ -381,31 +374,25 @@ h2("C. Detectability and information")
 p("Figure 3 maps Eq. ([#rhoW]). For islands with ξ = 4 at Γ = 2, ρ_{W}^{2} = 0.83 without transport or blur and falls to 0.5 "
   "at ℓ = 6.8 sites (s_{M} = 0) or at s_{M} = 6.0 sites (ℓ = 0). Simulated Wiener reconstructions of 60 random conditions "
   "agree with Eq. ([#rhoW]) within 0.032 (mean absolute difference 0.009), and the raw-map correlations with Eq. ([#rhoF]) within "
-  "0.026 [Fig. 3(c)]. The boundary ρ_{W}^{2} = 0.5 does not collapse when lengths are scaled by ξ_{c}: at s_{M} = 0 it "
-  "lies at ℓ/ξ_{c} = 0.74 and 1.18 for ξ = 2 and 4, and beyond the computed range (ℓ/ξ_{c} > 1.4) for ξ = 8 [Fig. 3(b)]. Because the noise is per site, a larger domain averages "
+  "0.026 [Fig. 3(c)]. The boundary ρ_{W}^{2} = 0.5 does not collapse when lengths are scaled by ξ_{c}: at s_{M} = 0, it lies at ℓ/ξ_{c} = 0.74 and 1.18 for ξ = 2 and 4, and beyond the computed range (ℓ/ξ_{c} > 1.4) for ξ = 8 [Fig. 3(b)]. Because the noise is per site, a larger domain averages "
   "more independent noise samples, so its effective contrast-to-noise ratio grows with its area, and the recoverable "
   "region in units of ξ_{c} grows with the domain.")
 p("The information bound ranks the arrangements in the opposite order at high and low resolution [Fig. 3(d)]. Without "
   "blur, dispersed sites carry I_{G} = 0.40 bits per site against 0.14 for ξ = 4, because their variance occupies every "
-  "wavenumber. A total blur of one site reverses the order (0.037 against 0.076 bits per site), and at two sites the "
-  "dispersed arrangement retains 0.009 bits per site against 0.047. The most informative arrangement is therefore also "
+  "wavenumber. A total blur of one site reverses the order (0.037 against 0.076 bits per site), and at two sites, the dispersed arrangement retains 0.009 bits per site against 0.047. The most informative arrangement is therefore also "
   "the most fragile one.")
 fig("Fig3_detectability.png",
     "FIG. 3. Linear recoverability and information. (a) Recoverable fraction ρ_{W}^{2} [Eq. ([#rhoW])] for islands with ξ = 4 at "
-    "Γ = 2 versus transport length ℓ and instrument width s_{M}; contours at 0.25, 0.5, 0.75. (b) The ρ_{W}^{2} = 0.5 "
-    "boundary for ξ = 2, 4, 8 with lengths scaled by the measured correlation length ξ_{c} (the ξ = 8 boundary leaves the "
-    "computed range at ℓ/ξ_{c} = 1.4). (c) Predicted versus simulated squared correlation for the Wiener filter and the "
-    "raw map, 60 random conditions. (d) Gaussian-channel bound I_{G} [Eq. ([#IG])] versus total Gaussian blur at Γ = 2.")
+    "Γ = 2 versus transport length ℓ and instrument width s_{M}; contours at 0.25, 0.5 and 0.75. (b) The ρ_{W}^{2} = 0.5 "
+    "boundary for ξ = 2, 4 and 8 with lengths scaled by the measured correlation length ξ_{c} (the ξ = 8 boundary leaves the "
+    "computed range at ℓ/ξ_{c} = 1.4). (c) Predicted versus simulated squared correlation for the Wiener filter and the raw map over 60 random conditions. (d) Gaussian-channel bound I_{G} [Eq. ([#IG])] versus total Gaussian blur at Γ = 2.")
 h2("D. When smoothing helps: development and frozen test")
 p("Smoothing raised the AP of compact domains and lowered that of dispersed sites [Fig. 4(a)]. At Γ = 1 and φ = 0.25 "
-  "without transport or blur, the AP of dispersed sites fell from 0.53 to 0.37 at s_{C} = 1, whereas islands with "
-  "ξ = 2 rose from 0.53 to 0.89 at s_{C} = 1.5. The optimum predicted by Eq. ([#rhoF]) (stars) moved to larger s_{C} with "
-  "domain size, as the AP optimum did. Across the 1440 development maps, smoothing with s_{C} = 1 lowered the AP of "
+  "without transport or blur, the AP of dispersed sites fell from 0.53 to 0.37 at s_{C} = 1, whereas that of islands with ξ = 2 rose from 0.53 to 0.89 at s_{C} = 1.5. The optimum predicted by Eq. ([#rhoF]) (stars) moved to larger s_{C} with increasing domain size, as the AP optimum did. Across the 1440 development maps, smoothing with s_{C} = 1 lowered the AP of "
   "dispersed sites in all 48 conditions without transport or blur, raised it in 85% of the dispersed conditions with "
   "ℓ > 0 or s_{M} > 0, and raised it in 99.4% of the conditions with ξ ≥ 2 [Fig. 4(b)]. The sign of the AP change "
   "predicted by Eq. ([#rhoF]) agreed with the observed sign in 1322 of the 1330 maps in which the change exceeded 0.005 "
-  "[Fig. 4(c)], although Eq. ([#rhoF]) describes squared correlation rather than ranking. On the development family the "
-  "spectral rule reached a mean AP of 0.576, against 0.362 raw, 0.546 for fixed smoothing with s_{C} = 1 and 0.628 for "
+  "[Fig. 4(c)], although Eq. ([#rhoF]) describes squared correlation rather than ranking. On the development family, the spectral rule reached a mean AP of 0.576, against 0.362 raw, 0.546 for fixed smoothing with s_{C} = 1 and 0.628 for "
   "the oracle Wiener filter. The best fixed width chosen with hindsight on the same data, s_{C} = 2, reached 0.582; "
   "the rule does not need that choice to be made in advance.")
 p("On the six independent families, evaluated once with frozen settings [Fig. 4(d)], the spectral rule had a mean AP of "
@@ -414,9 +401,9 @@ p("On the six independent families, evaluated once with frozen settings [Fig. 4(
   "CI 0.031–0.044) and 0.580 for the bilateral filter (0.064, CI 0.057–0.072). It did not differ resolvably from the "
   "plug-in Wiener filter (0.640; difference 0.005, CI −0.002 to 0.011). The ranking was not uniform. On step edges, "
   "which are thin lines with an anisotropic spectrum, the plug-in Wiener filter was best (0.27 and 0.32 against 0.22 and "
-  "0.27 for the isotropic rule), and on small grains a fixed Gaussian was as good as the rule. Neither nonlinear "
+  "0.27 for the isotropic rule), and on small grains, a fixed Gaussian was as good as the rule. Neither nonlinear "
   "smoothing (bilateral) nor a fixed window beat a choice made from the measured spectrum.")
-p("Within each family the gain over the raw map was resolved: uniform steps +0.027 (+0.019 to +0.035); bunched steps +0.080 (+0.065 to +0.097); 1024 grains +0.206 (+0.183 to +0.228); 128 grains +0.442 (+0.417 to +0.466); Ising, 4 sweeps +0.207 (+0.194 to +0.219); Ising, 64 sweeps +0.251 (+0.217 to +0.287) (mean and 95% interval over 90 maps), so the overall result does not rest on one family. Against the plug-in Wiener filter the rule was resolvably worse on both step families and resolvably better on both grain and both Ising families (Table S9). Over all 1440 development maps the mean AP was 0.362 raw, 0.576 for the rule, 0.554 for the plug-in Wiener filter and 0.628 for the oracle. The sign agreement above relates a change in squared correlation, which Eq. ([#rhoF]) predicts, to a change in AP, which it does not; the link between the two is empirical."
+p("Within each family, the gain over the raw map was resolved: uniform steps +0.027 (+0.019 to +0.035); bunched steps +0.080 (+0.065 to +0.097); 1024 grains +0.206 (+0.183 to +0.228); 128 grains +0.442 (+0.417 to +0.466); Ising, 4 sweeps +0.207 (+0.194 to +0.219); and Ising, 64 sweeps +0.251 (+0.217 to +0.287) (mean and 95% interval over 90 maps), so the overall result does not rest on one family. Against the plug-in Wiener filter, the rule was resolvably worse on both step families and resolvably better on both grain and both Ising families (Table S9). Over all 1440 development maps, the mean AP was 0.362 raw, 0.576 for the rule, 0.554 for the plug-in Wiener filter and 0.628 for the oracle. The sign agreement above relates a change in squared correlation, which Eq. ([#rhoF]) predicts, to a change in AP, which it does not; the link between the two is empirical."
   )
 fig("Fig4_smoothing.png",
     "FIG. 4. The smoothing crossover. (a) Site-level average precision versus Gaussian smoothing width s_{C} for islands "
@@ -433,7 +420,7 @@ p("The resultant length of Eq. ([#zbar]) follows its wrapped-normal predictions 
   "it [Fig. 5(d)].")
 p("Handedness classification shows the same crossover as Sec. IV D in the orientation channel [Fig. 5(e)]. A single "
   "molecule at σ_{θ} = 20° is classified correctly with probability 0.773; a 3 × 3 window raises this to 0.911 for "
-  "ξ = 2 and 0.976 for ξ = 16. Larger windows help large domains and harm small ones: at radius 8 the accuracy is 0.98 "
+  "ξ = 2 and 0.976 for ξ = 16. Larger windows help large domains and harm small ones: at radius 8, the accuracy is 0.98 "
   "for ξ = 16 and 0.67 for ξ = 2, below the single-molecule value.")
 p("Winding numbers separate walls from defects [Figs. 5(b) and 5(f)]. On the raw field, libration alone created 146 "
   "spurious plaquette defects at σ_{θ} = 20° and 1787 at 30°, and 20 and 92 of them lay on walls. Coarse-graining "
@@ -451,7 +438,7 @@ fig("Fig5_orientation.png",
     "Handedness accuracy versus window radius for four domain sizes; dashed line, single molecule. (f) Planted "
     "disclinations found (of six) and spurious defects versus coarse-graining radius.")
 h2("F. Topology after transport and measurement")
-p("Persistent homology separates three behaviors that ρ_{W}^{2} does not (Fig. 6). For compact islands the number of "
+p("Persistent homology separates three behaviors that ρ_{W}^{2} does not (Fig. 6). For compact islands, the number of "
   "persistent components in the Wiener estimate matched the intrinsic number within 20% in 107 of 135 conditions (median "
   "ratio 0.92), over a range in which ρ_{W}^{2} fell from 0.95 to 0.64. Networks, at comparable ρ_{W}^{2}, fragmented: "
   "their thin ribbons broke into a median of 6.3 times as many components, in only 3 of 135 conditions within 20%, while "
@@ -460,7 +447,7 @@ p("Persistent homology separates three behaviors that ρ_{W}^{2} does not (Fig. 
   "geometry and on the homological dimension, not only on how much variance a linear estimate recovers. In no geometry "
   "did topology survive where contrast had failed: the components of islands, the most robust feature, were lost no "
   "earlier than ρ_{W}^{2} fell, and no regime with low ρ_{W}^{2} but intact topology appeared in the tested range.")
-p("Counts do not show whether the recovered features are the right ones. Matching components spatially at the level e_{a}/2 (IoU ≥ 0.5; 108 new maps per geometry; Fig. S1, Table S10), island components were recovered in place with mean recall 0.81 and precision 0.92. Network components had recall 0.25 and precision 0.07: the estimate split each network into a median of 47 pieces against 8 intrinsic components. The holes of the network, its loops, were matched with recall 0.12 and precision 0.33 overall and 0.33 and 0.74 in the 36 conditions with ρ_{W}^{2} ≥ 0.6, so loop counts that agree within 20% overstate how many loops are recovered in the right place; thresholding instead at the quantile that keeps the known number of selective sites gave hole recall 0.13. Dispersed sites were recovered only without transport or blur at Γ ≥ 4 (6 of 108 conditions; component recall 0.97 there). The count agreement for island components depended on the persistence threshold: within 20% in 47%, 75% and 38% of conditions at e_{a}/4, e_{a}/2 and 3e_{a}/4."
+p("Counts do not show whether the recovered features are the right ones. Matching components spatially at the level e_{a}/2 (IoU ≥ 0.5; 108 new maps per geometry; Fig. S1, Table S10), island components were recovered in place with mean recall 0.81 and precision 0.92. Network components had recall 0.25 and precision 0.07: the estimate split each network into a median of 47 pieces against 8 intrinsic components. The holes of the network, its loops, were matched with recall 0.12 and precision 0.33 overall and 0.33 and 0.74 in the 36 conditions with ρ_{W}^{2} ≥ 0.6, so loop counts that agree within 20% overstate how many loops are recovered in the right place; thresholding instead at the quantile that keeps the known number of selective sites gave hole recall 0.13. Dispersed sites were recovered only without transport or blur at Γ ≥ 4 (6 of 108 conditions; component recall 0.97 there). The count agreement for island components depended on the persistence threshold: within 20% in 47%, 75% and 38% of conditions at e_{a}/4, e_{a}/2 and 3e_{a}/4, respectively."
   )
 p("The stability theorem, Eq. ([#stab]), held in every case, as it must, but it was rarely informative. The sup-norm error "
   "of the affinely matched estimate was below the guarantee threshold e_{a}/2 in only 9 of 405 conditions, with a "
@@ -471,18 +458,17 @@ p("The stability theorem, Eq. ([#stab]), held in every case, as it must, but it 
   "single feature, are the more useful measurements.")
 fig("Fig6_topology.png",
     "FIG. 6. Topology after transport and measurement. (a) Betti numbers β_{0} (solid) and β_{1} (dashed) of the "
-    "superlevel sets of the Wiener estimate versus threshold, for one map of each geometry (ℓ = s_{M} = 1, Γ = 4); "
+    "superlevel sets of the Wiener estimate versus threshold for one map of each geometry (ℓ = s_{M} = 1, Γ = 4); "
     "intrinsic β_{0} (filled circles) and β_{1} (open diamonds) at right. (b) Persistent components (persistence > e_{a}/2) "
-    "recovered relative to the intrinsic number, versus ρ_{W}^{2}, for 405 maps. (c) Same for loops. (d) Sup-norm error of "
+    "recovered relative to the intrinsic number versus ρ_{W}^{2} for 405 maps. (c) Same for loops. (d) Sup-norm error of "
     "the affinely matched Wiener estimate; Eq. ([#stab]) guarantees recovery of all intrinsic features only to the left of the "
     "dashed line.")
 h2("G. When the arrangement changes a global output")
 p("Because H_{D}(0) = 1, transport and linear measurement never change the global ee. The arrangement reaches a global "
-  "output only through a step that is nonlinear in the local ee or co-located with the selective sites. With recovery "
+  "output only through a step that is nonlinear in the local ee or colocated with the selective sites. With recovery "
   "only at selective sites, E_{out} = Σ_{i} c_{i}e_{i}^{loc}/Σ_{i} c_{i} at ℓ = 2 is 0.391 for islands (ξ = 4) and 0.169 for "
-  "dispersed sites; with a hypothetical threshold-type local step g(e) = e^{4}/(e^{4} + 0.3^{4}) the averages "
-  "⟨g(e^{loc})⟩ are 0.186 and 0.047; with a hypothetical saturating step g(e) = tanh(6e)/tanh(6e_{a}) the order reverses, "
-  "0.416 and 0.646. All three coincide at ℓ = 0 (0.526, 0.226 and 0.250). The threshold step is not globally convex: "
+  "dispersed sites; with a hypothetical threshold-type local step g(e) = e^{4}/(e^{4} + 0.3^{4}), the averages "
+  "⟨g(e^{loc})⟩ are 0.186 and 0.047, respectively; with a hypothetical saturating step g(e) = tanh(6e)/tanh(6e_{a}), the order reverses: 0.416 and 0.646. All three coincide at ℓ = 0 (0.526, 0.226 and 0.250). The threshold step is not globally convex: "
   "it is convex below its inflection at e = 0.3(3/5)^{1/4} = 0.264 and concave above it. The direction of the effect "
   "therefore follows from where transport moves the local values relative to the inflection, not from Jensen's "
   "inequality alone: islands keep local values near e_{a}, above the inflection, whereas the local ee of dispersed sites is "
@@ -492,9 +478,8 @@ p("On a racemic surface, an odd step, g(−e) = −g(e), gives zero global outpu
   "populations alone do not ensure this. In simulations with equal numbers of L- and D-selective sites (one eighth of "
   "the lattice each; eight realizations), a mirror-symmetric arrangement gave |⟨g(e^{loc})⟩| < 0.001 on average at "
   "ℓ = 1–4 (realization s.d. ≤ 0.01). When the L-selective sites formed islands and the same number of D-selective sites "
-  "were dispersed, the global ee was exactly zero but the odd threshold step gave ⟨g⟩ = +0.078 ± 0.001 at ℓ = 1 and the "
-  "odd saturating step gave −0.152 ± 0.003 (mean ± s.d.). The arrangement of mirror sites can thus set the sign of a "
-  "nonlinear global output on a racemic surface, and the curvature of the downstream step decides which sign. Whether "
+  "were dispersed, the global ee was exactly zero, but the odd threshold step gave ⟨g⟩ = +0.078 ± 0.001 at ℓ = 1, and the odd saturating step gave −0.152 ± 0.003 (mean ± s.d.). The arrangement of mirror sites can thus set the sign of a "
+  "nonlinear global output on a racemic surface, and the curvature of the downstream step determines which sign. Whether "
   "a surface carries such an asymmetric arrangement is a structural question that the maps discussed here can answer; "
   "an external bias, such as a net magnetization in chirality-induced spin selectivity,[@banerjee2018,naaman2012] is "
   "a separate route.")
@@ -502,16 +487,16 @@ p("On a racemic surface, an odd step, g(−e) = −g(e), gives zero global outpu
 h2("H. Anisotropic transport and ribbon arrays")
 p("The anisotropic KMC (ℓ_{x} = 3, ℓ_{y} = 1) agreed with the lattice form of Eq. ([#aniso]) within sampling noise: the rms "
   "difference was 0.0087 against replicate noise of 0.0086 (R^{2} = 0.997), and the transfer functions measured along "
-  "the two axes lay on their separate curves [Fig. 7(a)]. For ribbon arrays the continuum retention of Eq. ([#Q1]) agreed "
+  "the two axes lay on their separate curves [Fig. 7(a)]. For ribbon arrays, the continuum retention of Eq. ([#Q1]) agreed "
   "with the exact lattice value within 0.012 for periods of 8–32 sites, and KMC gave 0.866 for *p* = 16 against 0.868 "
-  "[Fig. 7(b)]. Without blur the minimum resolvable period is 2πℓ_{⊥}, and it grows roughly linearly with the probe "
+  "[Fig. 7(b)]. Without blur, the minimum resolvable period is 2πℓ_{⊥}, and it grows roughly linearly with the probe "
   "width once s_{M} exceeds ℓ_{⊥} [Fig. 7(c)].")
 p("Anisotropy separates arrangements that isotropic transport treats alike [Fig. 7(d)]. At a fixed geometric-mean "
   "length of two sites, s_{M} = 1 and Γ = 2, ribbons (*p* = 16, fill factor 1/4) along the fast axis gained "
-  "recoverability as A_{D} rose from 1 to 100 (ρ_{W}^{2} = 0.879 to 0.920), because their transverse length shrank, "
+  "recoverability as A_{D} rose from 1 to 100 (ρ_{W}^{2} = 0.879 to 0.920) because their transverse length shrank, "
   "whereas the same ribbons across the fast axis lost it (0.879 to 0.715). Islands of the same area fraction lost a "
   "little (0.718 to 0.617), and dispersed sites were unrecoverable at any A_{D} (≤ 0.008). Removing 20% of the ribbons "
-  "cost 0.017–0.031. On anisotropic surfaces the relevant transport length is therefore the one perpendicular to the "
+  "cost 0.017–0.031. On anisotropic surfaces, the relevant transport length is therefore the one perpendicular to the "
   "features, and the same pattern can be preserved or erased depending on its orientation.")
 h2("I. Case study: cysteine on Au(110)-(1 × 2)")
 p("Cysteine on Au(110)-(1 × 2) is a well-characterized chiral adsorption system. STM resolves individual molecules, the "
@@ -526,28 +511,26 @@ p("Cysteine on Au(110)-(1 × 2) is a well-characterized chiral adsorption system
   "recover homochiral domains with measured ξ_{c} = 2.1 nm, the scale of the clusters, or 8.7 nm.")
 p("The transport length followed the window argument of Sec. II C [Fig. 7(e)]. For E_{diff} = 0.7 eV, ℓ_{∥} peaked at "
   "14 nm near 296 K when E_{des} = 0.9 eV and at 450 nm near 390 K when E_{des} = 1.2 eV: below the peak hopping is "
-  "frozen, above it desorption ends the residence. At 298 K with E_{des} = 1.2 eV, where desorption is negligible over "
+  "frozen; above it, desorption ends the residence. At 298 K with E_{des} = 1.2 eV, where desorption is negligible over "
   "1000 s, ρ_{W}^{2} ≥ 0.5 for 2.1-nm domains required E_{diff} ≥ 0.86 eV with STM or 1-nm TERS; a 5-nm TERS probe "
-  "never reached 0.5 for these domains (at most 0.45), and 20-nm nano-IR reached at most 0.06 [Fig. 7(f)]. For 8.7-nm "
-  "domains the threshold fell to E_{diff} ≈ 0.74 eV, and nano-IR reached 0.66. An anisotropy A_{D} = 10 lowered the "
-  "thresholds by 0.02 eV. At 77 K every barrier in the range (≥ 0.3 eV) froze transport over 1000 s, so only the probe "
+  "never reached 0.5 for these domains (at most 0.45), and 20-nm nano-IR reached at most 0.06 [Fig. 7(f)]. For 8.7-nm domains, the threshold fell to E_{diff} ≈ 0.74 eV, and nano-IR reached 0.66. An anisotropy A_{D} = 10 lowered the "
+  "thresholds by 0.02 eV. At 77 K, every barrier in the range (≥ 0.3 eV) froze transport over 1000 s, so only the probe "
   "limited recovery. The case study therefore yields windows rather than a single number: a map made at room "
   "temperature preserves an arrangement imprinted at entry only if the hopping barrier exceeds about 0.74–0.86 eV, "
-  "whereas at 77 K a barrier of about 0.2 eV suffices (Table S12). Self-assembly after annealing, as reported for "
+  "whereas at 77 K, a barrier of about 0.2 eV suffices (Table S12). Self-assembly after annealing, as reported for "
   "cysteine,[@kuhnle2003] requires migration over many sites, which places the barrier below the threshold for the "
   "annealing temperature; the arrangement is then set by lateral interactions, which the independent-site model "
   "omits.")
 h2("J. Spectral identifiability and enhancement hotspots")
 p("Per-pixel unmixing followed Eq. ([#Geff]) [Fig. 8(b)]: the squared correlation between the unmixed map and the "
   "intrinsic map agreed with the exact discrete prediction within 0.017 for δ/γ = 0.08–8, and the discrete "
-  "‖S_{−}‖^{2} matched the continuum expression within 0.04%. With identical spectra (δ = 0) the AP was 0.251 against a "
-  "chance level of 0.250, the correct failure [Fig. 8(c)]. Spatial pooling changes the outcome at small splittings. At "
-  "δ/γ = 1/3 the per-pixel squared correlation was only 0.02, yet the spectral rule, which chose s_{C} ≈ 3 sites, raised "
-  "the AP from 0.32 to 0.81, because a domain pools many pixels; at δ/γ ≥ 2/3 the rule reached 0.93–0.99.")
-p("Enhancement heterogeneity imitates domains [Figs. 8(d)–8(f)]. With uniform enhancement the unmixed difference "
+  "‖S_{−}‖^{2} matched the continuum expression within 0.04%. With identical spectra (δ = 0), the AP was 0.251 against a "
+  "chance level of 0.250, the correct failure [Fig. 8(c)]. Spatial pooling changes the outcome at small splittings. At δ/γ = 1/3, the per-pixel squared correlation was only 0.02, yet the spectral rule, which chose s_{C} ≈ 3 sites, raised "
+  "the AP from 0.32 to 0.81, because a domain pools many pixels; at δ/γ ≥ 2/3, the rule reached 0.93–0.99.")
+p("Enhancement heterogeneity imitates domains [Figs. 8(d)–8(f)]. With uniform enhancement, the unmixed difference "
   "coefficient gave AP 0.72 and the single-band map 0.38, since the band intensity also carries S_{+}. As CV(G) rose to "
   "2 (U_{G} = 1/3), the squared correlation of the single-band map with G rose to 0.82 and that of the difference map "
-  "to 0.21, so both increasingly showed the hotspots, and their AP fell to 0.31 and 0.59. The ratio of difference to "
+  "to 0.21, so both increasingly showed the hotspots, and their AP fell to 0.31 and 0.59, respectively. The ratio of difference to "
   "sum coefficients removed the imprint (squared correlation with G ≤ 0.001) but amplified noise at weakly enhanced "
   "pixels, and its AP fell from 0.68 to 0.36. Smoothing both coefficients before taking the ratio kept the imprint "
   "removed and raised the AP to 0.99 at CV(G) = 0 and 0.72 at CV(G) = 2, against 0.99 and 0.79 for the smoothed difference, whose squared correlation with G reached 0.25. The ratio therefore trades detection for robustness to hotspots; it is not uniformly better. In the null case of identical spectra with CV(G) = 1, the single-band map had chance AP "
@@ -559,17 +542,15 @@ p("Finite resolution changes what the ratio estimates but not its main property 
   "blurring the enhanced signal before unmixing, the noiseless ratio departed from the blurred intrinsic map by a "
   "relative rms error of 0.13 at s_{M} = 1 and 0.40 at s_{M} = 4 for CV(G) = 2, the enhancement-weighted "
   "averaging of Sec. II E. Its squared correlation with the blurred enhancement stayed at most 0.012 at every width, "
-  "against up to 0.18 for the smoothed difference. For 0 < CV(G) ≤ 1 the smoothed ratio kept a higher AP than the "
-  "smoothed difference at every probe width (at s_{M} = 2 and CV(G) = 1, 0.88 against 0.85); at "
-  "CV(G) = 2 the smoothed difference was ahead by 0.06 without blur, and the two were within 0.02 at "
-  "s_{M} ≥ 2. Hotspots as large as the domains hurt the ratio most: at s_{M} = 2 and CV(G) = 2 its AP was 0.88, "
-  "0.74 and 0.62 for ξ_{G} = 1, 2 and 4, against 0.83, 0.76 and 0.69 for the smoothed "
+  "against up to 0.18 for the smoothed difference. For 0 < CV(G) ≤ 1, the smoothed ratio kept a higher AP than the "
+  "smoothed difference at every probe width (at s_{M} = 2 and CV(G) = 1, 0.88 against 0.85); at CV(G) = 2, the smoothed difference was ahead by 0.06 without blur, and the two were within 0.02 at "
+  "s_{M} ≥ 2. Hotspots as large as the domains hurt the ratio most: at s_{M} = 2 and CV(G) = 2, its AP was 0.88, "
+  "0.74 and 0.62 for ξ_{G} = 1, 2 and 4, respectively, against 0.83, 0.76 and 0.69 for the smoothed "
   "difference.")
 p("Imperfect spectral templates create false chirality (Fig. S2(c), Table S14). With identical true spectra and centered "
   "templates, hotspots alone produced none (squared correlation of the smoothed difference with G 0.001; AP "
   "0.25), because S_{+} is even and S_{−} odd about the band center. A uniform offset of the bands by 0.05γ, 0.1γ "
-  "and 0.2γ turned the hotspots into an apparent ee pattern, with squared correlation 0.34, 0.65 and 0.83 with G and a spread "
-  "of 0.19, 0.30 and 0.51 in the smoothed difference map, against 0.24 for genuine contrast and 0.16 for noise "
+  "and 0.2γ turned the hotspots into an apparent ee pattern, with squared correlations of 0.34, 0.65 and 0.83 with G and spreads of 0.19, 0.30 and 0.51 in the smoothed difference map, against 0.24 for genuine contrast and 0.16 for noise "
   "alone. The ratio removed this pattern (squared correlation ≤ 0.001), and a check of whether c_{−} and "
   "c_{+} are correlated flagged it (squared correlation 0.03, 0.14 and 0.35, against zero for genuine contrast with "
   "uniform enhancement). A spatially varying band shift of the "
@@ -577,20 +558,19 @@ p("Imperfect spectral templates create false chirality (Fig. S2(c), Table S14). 
   "(squared correlation 0.46, 0.77 and 0.92) with spreads of 0.21, 0.33 and 0.58, within 0.04 of the estimate 2Δ/δ_{a} "
   "of Sec. II E combined in quadrature with the noise, while c_{−} and c_{+} stayed uncorrelated; on surfaces with "
   "genuine contrast it lowered the AP from 0.89 to 0.80, 0.66 and 0.46. A sloped background with 2%, 5% and 10% edge "
-  "amplitude was milder (squared correlation 0.02, 0.10 and 0.32; genuine AP 0.90, 0.88 and 0.83). In every null case the AP against the "
+  "amplitude was milder (squared correlation 0.02, 0.10 and 0.32; genuine AP 0.90, 0.88 and 0.83). In every null case, the AP against the "
   "intrinsic map stayed at chance (0.25–0.26): the false patterns are structured but unrelated to the arrangement, and "
   "in a measurement, where no intrinsic map is available, only a repeat with identical spectra or an independent "
   "map of band positions can expose them.")
 h2("K. Robustness to other noise models (post hoc)")
-p("The frozen scorers were applied, after the frozen test, to four noise models of equal variance (Table S11). The rule "
+p("After the frozen test, the frozen scorers were applied to four noise models of equal variance (Table S11). The rule "
   "kept its advantage over the raw map for white noise (28 wins, no losses), signal-dependent noise (30 wins, no "
   "losses) and scan-line drift (29 wins, one loss of 0.001), but not for spatially correlated noise, where neither the "
   "rule nor fixed smoothing helped (mean AP 0.435 raw, 0.439 rule; 15 wins and 15 losses, the largest loss 0.027). "
   "Correlated noise occupies the same wavenumbers as the domains, and a repeat-scan variance estimate treats it as "
-  "white. Under scan-line drift a fixed Gaussian beat the rule (0.563 against 0.512) and the plug-in Wiener filter "
+  "white. Under scan-line drift, a fixed Gaussian beat the rule (0.563 against 0.512), and the plug-in Wiener filter "
   "barely improved on the raw map (0.442). The no-loss result of the frozen test therefore holds for white and "
-  "signal-dependent noise; with correlated noise the noise spectrum itself has to be estimated, for example from "
-  "repeat scans of a featureless region.")
+  "signal-dependent noise; with correlated noise, the noise spectrum itself has to be estimated, for example, from repeat scans of a featureless region.")
 fig("Fig7_anisotropy_au110.png",
     "FIG. 7. Anisotropic transport and the Au(110) case study. (a) Transfer functions along the fast (x) and slow (y) "
     "axes measured from anisotropic KMC (symbols; ℓ_{x} = 3, ℓ_{y} = 1) and the lattice form of Eq. ([#aniso]) (lines). "
@@ -606,7 +586,7 @@ fig("Fig8_spectroscopy.png",
     "FIG. 8. Spectroscopic readout. (a) Diastereomeric band pairs (Lorentzian, half-width γ) for two splittings. (b) "
     "Squared correlation of the per-pixel unmixed map with the intrinsic map versus δ/γ: continuum theory [Eq. ([#Geff])], "
     "exact discrete prediction and simulation (three realizations; islands, ξ = 4, φ = 0.25). (c) Average precision of "
-    "the unmixed map, raw and with the spectral rule; dashed line, chance (φ). At δ = 0 both fall to chance. (d) Average "
+    "the unmixed map, raw and with the spectral rule; dashed line, chance (φ). At δ = 0, both fall to chance. (d) Average "
     "precision of five readouts versus the coefficient of variation of a log-normal enhancement field (δ/γ = 2.7). (e) "
     "Squared correlation of each readout with the enhancement field. (f) Single-band map with identical spectra "
     "(δ = 0) and CV(G) = 1 (64 × 64 corner); orange contours mark the true domains, which the map does not show.")
@@ -624,16 +604,16 @@ p("Table I places common surface probes on the length axis of Fig. 3. Taking the
   "ones,[@barth2000,alanissila2002] and a map can lose the arrangement to transport however fine the probe. "
   "Temperature moves a surface along this axis, but not monotonically: by Eq. ([#ellT]), ℓ falls with temperature when "
   "desorption ends the residence and rises when the observation window does, and on anisotropic surfaces the relevant "
-  "length is the one perpendicular to the features (Secs. IV H and IV I). For vibrational probes the contrast-to-noise "
+  "length is the one perpendicular to the features (Secs. IV H and IV I). For vibrational probes, the contrast-to-noise "
   "ratio itself is set by the splitting of diastereomeric bands, Eq. ([#Geff]), and is zero for identical spectra.")
 table("TABLE I. Lateral resolution of surface probes and the smallest domains whose arrangement they can recover "
       "(ρ_{W}^{2} ≥ 0.5 at Γ = 2 needs s_{M} ≲ ξ_{c}; s_{M} ≈ FWHM/2.35). Order-of-magnitude values.",
       ["Probe", "Lateral resolution (FWHM)", "Smallest recoverable ξ_{c}", "Channels available"],
       [["STM[@binnig1982,kuhnle2002]", "≈ 0.1–0.2 nm", "single molecules", "handedness count, orientation, topology"],
        ["TERS[@stockle2000,zhang2013,lee2019]", "≈ 0.5–10 nm (sub-nm demonstrated)", "≈ 0.2–4 nm", "vibrational (diastereomeric) contrast; orientation in favorable cases"],
-       ["Nano-FTIR / AFM-IR[@huth2012,dazzi2017]", "≈ 10–20 nm", "≈ 4–9 nm", "vibrational contrast"],
+       ["Nano-FTIR/AFM-IR[@huth2012,dazzi2017]", "≈ 10–20 nm", "≈ 4–9 nm", "vibrational contrast"],
        ["Confocal Raman (visible)", "≈ 300 nm (diffraction)", "≈ 130 nm", "vibrational contrast"],
-       ["Chiral SHG / SFG[@shen1989,petralli1993,belkin2005]", "optical spot (diffraction-limited in microscopy)", "≳ 0.2–1 µm", "interfacial handedness, linear in ee to first order"]],
+       ["Chiral SHG/SFG[@shen1989,petralli1993,belkin2005]", "optical spot (diffraction-limited in microscopy)", "≳ 0.2–1 µm", "interfacial handedness, linear in ee to first order"]],
       [3.6, 4.2, 3.6, 5.0])
 h2("B. Hypotheses and outcomes")
 p("Table II states the hypotheses that the calculations tested, the falsification control for each, and what they "
@@ -659,7 +639,7 @@ table("TABLE II. Hypotheses tested in this work, with the control that would fal
       [5.4, 5.4, 5.6])
 h2("C. Experimental tests")
 p("The calculations suggest five measurements. (1) Matched surfaces: two surfaces with the same chemistry and the same "
-  "distribution of selective sites but different arrangements, for example vicinal crystals with uniform versus bunched "
+  "distribution of selective sites but different arrangements, for example, vicinal crystals with uniform versus bunched "
   "steps at the same miscut,[@jeong1999] should give the same area-averaged ee [Eq. ([#ee_ads])] but different spectra, Betti "
   "numbers and maps. (2) Transport versus equilibrium: in the entry-selection regime, maps of the adsorbed layer or of "
   "products should blur according to Eq. ([#subord]) as the transport length increases, with its temperature "
@@ -698,8 +678,8 @@ p("The transfer function also describes what the surface itself keeps, independe
   "measurement, the fraction of the arrangement variance that survives transport is Σ_{k≠0} S H_{D}^{2}/Σ_{k≠0} S, "
   "which is larger for compact domains than for dispersed sites and, on anisotropic surfaces, larger for patterns whose "
   "wavevectors lie along the slow axis, such as ribbons running along the fast axis. Mineral surfaces adsorb amino "
-  "acids enantioselectively,[@hazen2001,hazensholl2003] so geometry-dependent persistence could decide how long "
-  "enantioenriched regions stay locally concentrated before further reactions. Persistence alone is physical sorting, "
+  "acids enantioselectively,[@hazen2001,hazensholl2003] so geometry-dependent persistence could determine how long "
+  "enantioenriched regions remain locally concentrated before further reactions. Persistence alone is physical sorting, "
   "not selection: an evolutionary role would further require arrangements that template their handedness or geometry "
   "in newly formed domains, an amplification mechanism[@blackmond2004] and a source of initial asymmetry, none of which "
   "is modeled here.")
@@ -710,16 +690,16 @@ p("The global enantiomeric excess of a chiral surface is the zero-wavenumber par
   "of selective sites is everything else. For selection at entry followed by enantiomer-independent migration, transport "
   "filters the map by the Laplace transform of the residence-time distribution, which kinetic Monte Carlo confirms "
   "within sampling noise for isotropic and anisotropic hopping; within the independent-site equilibrium model, diffusion "
-  "obeying detailed balance does not attenuate the local selectivity. On anisotropic surfaces the transport length "
-  "perpendicular to a pattern sets how much of it survives, and the transport length can depend non-monotonically "
+  "obeying detailed balance does not attenuate the local selectivity. On anisotropic surfaces, the transport length "
+  "perpendicular to a pattern determines how much of it survives, and the transport length can depend nonmonotonically "
   "on temperature when a finite observation window, rather than desorption, ends the residence. Closed-form linear recoverability and an information "
   "bound then say how much of the arrangement a probe can recover, and the same expression predicts when smoothing "
   "helps: it helps compact domains, harms dispersed sites measured sharply, and is best chosen from the measured "
-  "spectrum, as long as the noise is close to white. In vibrational intensity maps the local chiral signal is carried "
+  "spectrum, as long as the noise is close to white. In vibrational intensity maps, the local chiral signal is carried "
   "by the difference spectrum of distinguishable adsorbed states; enhancement hotspots and spatially varying band "
   "shifts produce domain-like maps, and controls with identical spectra expose them. At molecular resolution, orientational order distinguishes domains from walls, and winding numbers "
   "distinguish walls from defects robustly. Persistent homology separates geometries that linear measures do not, but "
-  "in the tested range topology did not outlive contrast, and the worst-case stability bound was too conservative to "
+  "in the tested range, topology did not outlive contrast, and the worst-case stability bound was too conservative to "
   "predict it.")
 
 SUPP = ("See the supplementary material for the derivation of the lattice transfer functions and the smoothing criterion, "
@@ -739,7 +719,7 @@ DECL = [
 
 DATA = ("The data that support the findings of this study are openly available in Zenodo at "
         "https://doi.org/10.5281/zenodo.25125834, reference number [[REF]], and within the article and its supplementary "
-        "material. The code is also available at https://github.com/sandlerleon/chiral-adsorption-domains (release v1.2.1).")
+        "material. The code is also available at https://github.com/sandlerleon/chiral-adsorption-domains (release v1.2.2).")
 
 REFS = {
     "hazen2001": "R. M. Hazen, T. R. Filley, and G. A. Goodfriend, Proc. Natl. Acad. Sci. U.S.A. **98**, 5487 (2001).",
@@ -781,7 +761,7 @@ REFS = {
     "stauffer1994": "D. Stauffer and A. Aharony, *Introduction to Percolation Theory*, 2nd ed. (Taylor & Francis, London, 1994).",
     "banerjee2018": "K. Banerjee-Ghosh, O. Ben Dor, F. Tassinari, E. Capua, S. Yochelis, A. Capua, S.-H. Yang, S. S. P. Parkin, S. Sarkar, L. Kronik *et al.*, Science **360**, 1331 (2018).",
     "naaman2012": "R. Naaman and D. H. Waldeck, J. Phys. Chem. Lett. **3**, 2178 (2012).",
-    "code2026": "L. Sandler, Code and data for: Recoverability of chiral adsorption domains in surface spectroscopy and microscopy: Anisotropic transport, spectral identifiability, and topology, version 1.2.1, Zenodo (2026), https://doi.org/10.5281/zenodo.25125834.",
+    "code2026": "L. Sandler, Code and data for: Recoverability of chiral adsorption domains in surface spectroscopy and microscopy: Anisotropic transport, spectral identifiability, and topology, version 1.2.2, Zenodo (2026), https://doi.org/10.5281/zenodo.25125834.",
     "binnig1982": "G. Binnig, H. Rohrer, Ch. Gerber, and E. Weibel, Phys. Rev. Lett. **49**, 57 (1982).",
     "kuhnle2003": "A. Kühnle, T. R. Linderoth, and F. Besenbacher, J. Am. Chem. Soc. **125**, 14680 (2003).",
     "kuhnle2006": "A. Kühnle, T. R. Linderoth, and F. Besenbacher, J. Am. Chem. Soc. **128**, 1076 (2006).",
