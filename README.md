@@ -8,9 +8,13 @@ Code, results and manuscript for
 > and finite-resolution measurement" up to v1.1.0).
 
 Archived on Zenodo (concept DOIs resolve to the latest version): code and data
-https://doi.org/10.5281/zenodo.25110557 (v1.2.0: https://doi.org/10.5281/zenodo.25125834; v1.1.0:
+https://doi.org/10.5281/zenodo.25110557 (v1.2.1: https://doi.org/10.5281/zenodo.25125834; v1.1.0:
 https://doi.org/10.5281/zenodo.25110823; v1.0.0:
 https://doi.org/10.5281/zenodo.25110558), manuscript preprint https://doi.org/10.5281/zenodo.25110554.
+
+## v1.2.1
+
+Added a short outlook (Sec. V E) on geometry-dependent persistence on prebiotic surfaces; version labels updated.
 
 ## v1.2.0 (final revision before submission)
 

@@ -9,7 +9,7 @@ AFFIL = "Independent Researcher, Northbrook, Illinois 60062, USA"
 EMAIL = "sandler.leon@gmail.com"
 ORCID = "0009-0007-4584-808X"
 CODE_DOI = "10.5281/zenodo.25125834"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 EXT_RUNTIME = "6 min 25 s"
 GITHUB = "https://github.com/sandlerleon/chiral-adsorption-domains"
 ARTICLE_TYPE = "Article"
@@ -739,7 +739,7 @@ DECL = [
 
 DATA = ("The data that support the findings of this study are openly available in Zenodo at "
         "https://doi.org/10.5281/zenodo.25125834, reference number [[REF]], and within the article and its supplementary "
-        "material. The code is also available at https://github.com/sandlerleon/chiral-adsorption-domains (release v1.2.0).")
+        "material. The code is also available at https://github.com/sandlerleon/chiral-adsorption-domains (release v1.2.1).")
 
 REFS = {
     "hazen2001": "R. M. Hazen, T. R. Filley, and G. A. Goodfriend, Proc. Natl. Acad. Sci. U.S.A. **98**, 5487 (2001).",
@@ -781,7 +781,7 @@ REFS = {
     "stauffer1994": "D. Stauffer and A. Aharony, *Introduction to Percolation Theory*, 2nd ed. (Taylor & Francis, London, 1994).",
     "banerjee2018": "K. Banerjee-Ghosh, O. Ben Dor, F. Tassinari, E. Capua, S. Yochelis, A. Capua, S.-H. Yang, S. S. P. Parkin, S. Sarkar, L. Kronik *et al.*, Science **360**, 1331 (2018).",
     "naaman2012": "R. Naaman and D. H. Waldeck, J. Phys. Chem. Lett. **3**, 2178 (2012).",
-    "code2026": "L. Sandler, Code and data for: Recoverability of chiral adsorption domains in surface spectroscopy and microscopy: Anisotropic transport, spectral identifiability, and topology, version 1.2.0, Zenodo (2026), https://doi.org/10.5281/zenodo.25125834.",
+    "code2026": "L. Sandler, Code and data for: Recoverability of chiral adsorption domains in surface spectroscopy and microscopy: Anisotropic transport, spectral identifiability, and topology, version 1.2.1, Zenodo (2026), https://doi.org/10.5281/zenodo.25125834.",
     "binnig1982": "G. Binnig, H. Rohrer, Ch. Gerber, and E. Weibel, Phys. Rev. Lett. **49**, 57 (1982).",
     "kuhnle2003": "A. Kühnle, T. R. Linderoth, and F. Besenbacher, J. Am. Chem. Soc. **125**, 14680 (2003).",
     "kuhnle2006": "A. Kühnle, T. R. Linderoth, and F. Besenbacher, J. Am. Chem. Soc. **128**, 1076 (2006).",
