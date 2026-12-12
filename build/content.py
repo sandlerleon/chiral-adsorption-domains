@@ -693,6 +693,17 @@ p("Everything here is simulated. The surfaces are lattice models with two site t
   "persistence thresholds. Analysis of measured STM, TERS and nano-IR maps of chiral adlayers is the necessary next "
   "step.")
 
+h2("E. Outlook: persistence on prebiotic surfaces")
+p("The transfer function also describes what the surface itself keeps, independently of any probe. Without "
+  "measurement, the fraction of the arrangement variance that survives transport is Σ_{k≠0} S H_{D}^{2}/Σ_{k≠0} S, "
+  "which is larger for compact domains than for dispersed sites and, on anisotropic surfaces, larger for patterns whose "
+  "wavevectors lie along the slow axis, such as ribbons running along the fast axis. Mineral surfaces adsorb amino "
+  "acids enantioselectively,[@hazen2001,hazensholl2003] so geometry-dependent persistence could decide how long "
+  "enantioenriched regions stay locally concentrated before further reactions. Persistence alone is physical sorting, "
+  "not selection: an evolutionary role would further require arrangements that template their handedness or geometry "
+  "in newly formed domains, an amplification mechanism[@blackmond2004] and a source of initial asymmetry, none of which "
+  "is modeled here.")
+
 # =====================================================================================================================
 h1("VI. CONCLUSIONS")
 p("The global enantiomeric excess of a chiral surface is the zero-wavenumber part of its site map, and the arrangement "
