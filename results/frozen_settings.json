@@ -1,0 +1,40 @@
+{
+ "bilateral_sig_r": 1.5,
+ "bilateral_sig_v_over_noise": 2.0,
+ "periodogram_smooth_bins": 2.0,
+ "spectral_rule_grid": [
+  0.0,
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  3.0,
+  4.0
+ ],
+ "fixed_box": "3x3",
+ "fixed_gauss_s": 1.0,
+ "methods_evaluated": [
+  "raw",
+  "box3",
+  "gauss1.0",
+  "bilateral",
+  "wiener_plugin",
+  "spectral_rule"
+ ],
+ "primary_comparison": "spectral_rule vs raw and vs fixed smoothing (box3, gauss1.0)",
+ "dev_mean_ap": {
+  "raw": 0.3617,
+  "gauss0.5": 0.4586,
+  "gauss1.0": 0.5463,
+  "gauss1.5": 0.5769,
+  "gauss2.0": 0.5821,
+  "gauss3.0": 0.5636,
+  "gauss4.0": 0.5349,
+  "box3": 0.5179,
+  "bilateral": 0.5152,
+  "wiener_plugin": 0.5542,
+  "spectral_rule": 0.5757,
+  "wiener_oracle": 0.6278
+ },
+ "frozen_at": "2026-12-11 19:49:11"
+}

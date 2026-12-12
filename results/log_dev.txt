@@ -1,0 +1,4 @@
+dev phi 0.05 done 57
+dev phi 0.25 done 114
+wrote dev_results.json
+dev finished in 114.5 s

@@ -1,0 +1,409 @@
+{
+ "R_vs_noise": {
+  "sigma_deg": [
+   0.0,
+   5.0,
+   10.0,
+   14.999999999999998,
+   20.0,
+   25.0,
+   29.999999999999996,
+   40.0
+  ],
+  "interior_sim": [
+   1.0,
+   0.9848951297732013,
+   0.940715010518317,
+   0.8721049179801349,
+   0.784071495760991,
+   0.6833462026918442,
+   0.578302521384207,
+   0.3786214608385614
+  ],
+  "boundary_sim": [
+   0.8660254037844387,
+   0.8531080295338513,
+   0.8145685758924658,
+   0.7557610031739183,
+   0.6790478474150802,
+   0.5911985002074479,
+   0.5011020089757902,
+   0.32789786632048873
+  ],
+  "interior_theory": [
+   1.0,
+   0.9848845320868695,
+   0.9408952306013497,
+   0.8719023555668898,
+   0.783727468456299,
+   0.6833338258695224,
+   0.5779248964927293,
+   0.3772769509544543
+  ],
+  "boundary_theory": [
+   0.8660254037844387,
+   0.8529350245815792,
+   0.8148391720003865,
+   0.7550895895404189,
+   0.6787278973268224,
+   0.5917844524682184,
+   0.5004976418421958,
+   0.32673142378889314
+  ],
+  "info_interior_nats": [
+   6.9801199719767455,
+   2.1645604561879965,
+   1.4710767242638356,
+   1.0635897692321268,
+   0.7701721626714946,
+   0.5432940716103762,
+   0.36875802527564083,
+   0.14784935352997164
+  ],
+  "info_boundary_nats": [
+   1.0392113080023457,
+   0.9881527511143027,
+   0.859371858264887,
+   0.6973257804005455,
+   0.5345328391994473,
+   0.38892738766807655,
+   0.2688581092276192,
+   0.10978553339713804
+  ]
+ },
+ "handedness_accuracy": {
+  "sigma_deg": 20,
+  "theta0_deg": 15,
+  "radii": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   8
+  ],
+  "curves": {
+   "2": [
+    0.7736,
+    0.9111,
+    0.8972,
+    0.8592,
+    0.811,
+    0.7238,
+    0.6668
+   ],
+   "4": [
+    0.7716,
+    0.947,
+    0.954,
+    0.9443,
+    0.9279,
+    0.8808,
+    0.8271
+   ],
+   "8": [
+    0.7734,
+    0.9663,
+    0.9768,
+    0.9756,
+    0.9722,
+    0.9606,
+    0.9404
+   ],
+   "16": [
+    0.7734,
+    0.9755,
+    0.9881,
+    0.9874,
+    0.9868,
+    0.9847,
+    0.9796
+   ]
+  },
+  "single_molecule_theory": 0.7733726476231317
+ },
+ "defects": {
+  "xi": 8,
+  "defects": [
+   [
+    50,
+    50,
+    0.5
+   ],
+   [
+    50,
+    110,
+    -0.5
+   ],
+   [
+    110,
+    50,
+    -0.5
+   ],
+   [
+    110,
+    110,
+    0.5
+   ],
+   [
+    80,
+    30,
+    0.5
+   ],
+   [
+    80,
+    130,
+    -0.5
+   ]
+  ],
+  "results": {
+   "10": {
+    "0": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 1.0,
+     "mean_R_wall": 1.0,
+     "winding_on_walls": 0
+    },
+    "1": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.9394,
+     "mean_R_wall": 0.8386,
+     "winding_on_walls": 0
+    },
+    "2": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.9238,
+     "mean_R_wall": 0.8196,
+     "winding_on_walls": 0
+    },
+    "3": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.9097,
+     "mean_R_wall": 0.8093,
+     "winding_on_walls": 0
+    },
+    "4": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.8951,
+     "mean_R_wall": 0.8008,
+     "winding_on_walls": 0
+    },
+    "6": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.8642,
+     "mean_R_wall": 0.7845,
+     "winding_on_walls": 0
+    },
+    "8": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.8317,
+     "mean_R_wall": 0.7661,
+     "winding_on_walls": 0
+    },
+    "12": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.7647,
+     "mean_R_wall": 0.7228,
+     "winding_on_walls": 0
+    },
+    "16": {
+     "planted_found": 5,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.6978,
+     "mean_R_wall": 0.6739,
+     "winding_on_walls": 0
+    },
+    "24": {
+     "planted_found": 2,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.5836,
+     "mean_R_wall": 0.573,
+     "winding_on_walls": 0
+    }
+   },
+   "20": {
+    "0": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 146,
+     "mean_R_interior": 1.0,
+     "mean_R_wall": 1.0,
+     "winding_on_walls": 20
+    },
+    "1": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.7989,
+     "mean_R_wall": 0.7054,
+     "winding_on_walls": 0
+    },
+    "2": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.7751,
+     "mean_R_wall": 0.6817,
+     "winding_on_walls": 0
+    },
+    "3": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.7605,
+     "mean_R_wall": 0.6712,
+     "winding_on_walls": 0
+    },
+    "4": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.747,
+     "mean_R_wall": 0.6651,
+     "winding_on_walls": 0
+    },
+    "6": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.7203,
+     "mean_R_wall": 0.653,
+     "winding_on_walls": 0
+    },
+    "8": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.6929,
+     "mean_R_wall": 0.6372,
+     "winding_on_walls": 0
+    },
+    "12": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.6369,
+     "mean_R_wall": 0.5995,
+     "winding_on_walls": 0
+    },
+    "16": {
+     "planted_found": 5,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.5809,
+     "mean_R_wall": 0.5587,
+     "winding_on_walls": 0
+    },
+    "24": {
+     "planted_found": 2,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.4852,
+     "mean_R_wall": 0.4763,
+     "winding_on_walls": 0
+    }
+   },
+   "30": {
+    "0": {
+     "planted_found": 2,
+     "planted_total": 6,
+     "spurious_defects": 1787,
+     "mean_R_interior": 1.0,
+     "mean_R_wall": 1.0,
+     "winding_on_walls": 92
+    },
+    "1": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 15,
+     "mean_R_interior": 0.6228,
+     "mean_R_wall": 0.5578,
+     "winding_on_walls": 0
+    },
+    "2": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.5884,
+     "mean_R_wall": 0.5182,
+     "winding_on_walls": 0
+    },
+    "3": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.573,
+     "mean_R_wall": 0.507,
+     "winding_on_walls": 0
+    },
+    "4": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.5607,
+     "mean_R_wall": 0.5015,
+     "winding_on_walls": 0
+    },
+    "6": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.5392,
+     "mean_R_wall": 0.4877,
+     "winding_on_walls": 0
+    },
+    "8": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.5184,
+     "mean_R_wall": 0.475,
+     "winding_on_walls": 0
+    },
+    "12": {
+     "planted_found": 6,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.476,
+     "mean_R_wall": 0.4492,
+     "winding_on_walls": 0
+    },
+    "16": {
+     "planted_found": 5,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.4339,
+     "mean_R_wall": 0.4178,
+     "winding_on_walls": 0
+    },
+    "24": {
+     "planted_found": 2,
+     "planted_total": 6,
+     "spurious_defects": 0,
+     "mean_R_interior": 0.362,
+     "mean_R_wall": 0.3541,
+     "winding_on_walls": 0
+    }
+   }
+  }
+ }
+}
