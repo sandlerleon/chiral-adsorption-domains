@@ -1,0 +1,43 @@
+wrote ext_aniso.json
+aniso finished in 145.3 s
+wrote ext_ribbons.json
+ribbons finished in 56.0 s
+wrote ext_au110.json
+au110 finished in 1.1 s
+spectro delta 0.0
+spectro delta 0.25
+spectro delta 0.5
+spectro delta 1.0
+spectro delta 2.0
+spectro delta 3.0
+spectro delta 4.0
+spectro delta 6.0
+spectro delta 8.0
+spectro delta 12.0
+spectro delta 16.0
+spectro delta 24.0
+spectro cv 0.0
+spectro cv 0.25
+spectro cv 0.5
+spectro cv 1.0
+spectro cv 2.0
+wrote ext_spectro.json
+spectro finished in 3.4 s
+topomatch islands
+topomatch network
+topomatch dispersed
+wrote ext_topomatch.json
+topomatch finished in 38.3 s
+noise white
+noise correlated
+noise signal_dependent
+noise scanline_drift
+wrote ext_noise.json
+noise finished in 13.0 s
+wrote ext_racemic.json
+racemic finished in 0.3 s
+
+real	4m19.993s
+user	0m0.000s
+sys	0m0.047s
+exit 0

@@ -5,26 +5,41 @@ Code, results and manuscript for
 > L. Sandler, "Survival of contrast, orientational order, and topology of chiral adsorption domains under surface
 > transport and finite-resolution measurement" (manuscript prepared for *The Journal of Chemical Physics*).
 
-Archived on Zenodo: code and data https://doi.org/10.5281/zenodo.25110558, manuscript preprint
-https://doi.org/10.5281/zenodo.25110555.
+Archived on Zenodo (concept DOIs resolve to the latest version): code and data
+https://doi.org/10.5281/zenodo.25110557 (v1.1.0: https://doi.org/10.5281/zenodo.25110823; v1.0.0:
+https://doi.org/10.5281/zenodo.25110558), manuscript preprint https://doi.org/10.5281/zenodo.25110554.
+
+## v1.1.0 (revision after review)
+
+Added: anisotropic transport (exact lattice filter, KMC check) and ribbon detectability; a case study anchored in the
+geometry of cysteine on Au(110)-(1x2) with unknown barriers swept as ranges and the temperature dependence of the
+transport length; a spectroscopic forward model (diastereomeric difference spectrum, identifiability, enhancement
+hotspots, falsification controls); spatial matching (IoU) of topological features and persistence-threshold
+sensitivity; post hoc robustness of the frozen scorers to correlated, signal-dependent and scan-line noise; per-family
+bootstrap intervals; racemic surfaces on which the arrangement sets the sign of a nonlinear output; pinned
+`code/requirements.txt`. Corrected: scope of the equilibrium statement, the convexity (Jensen) argument, and the
+lifetime conventions and second derivative in the supplementary derivations. The v1.0 stages and the frozen test are
+unchanged and reproduce exactly.
 
 ## Contents
 
 | folder | content |
 |---|---|
-| `code/` | `cd_core.py` (surfaces, transfer functions, KMC, filters, orientation, persistent homology), `run_experiments.py` (all stages), `make_figures.py` (Figs. 1–6 and `summary.json`); see `code/README.md` |
+| `code/` | `cd_core.py` (surfaces, transfer functions, KMC, filters, orientation, persistent homology), `run_experiments.py` (v1.0 stages), `make_figures.py` (Figs. 1–6 and `summary.json`), `cd_ext.py` + `run_extensions.py` + `make_figures_ext.py` (v1.1 extensions, Figs. 7, 8, S1, `summary_ext.json`), `requirements.txt`; see `code/README.md` |
 | `results/` | JSON/NPZ output of every stage, including `frozen_settings.json` (written before the independent test) and `test_results.json` |
-| `figs/` | Figs. 1–6 (PNG 300 dpi, TIFF 600 dpi) |
+| `figs/` | Figs. 1–8 and S1 (PNG 300 dpi, TIFF 600 dpi) |
 | `build/` | `content.py` (manuscript text), `build_manuscript.py`, `build_si.py` (python-docx) |
 | `manuscript/` | manuscript (docx, pdf) and supplementary material (pdf) |
 
 ## Reproduce
 
 ```
-pip install numpy scipy scikit-learn numba gudhi matplotlib python-docx
+pip install -r code/requirements.txt
 cd code
 python run_experiments.py baseline kmc detect dev freeze test orient topo readout
 python make_figures.py
+python run_extensions.py aniso ribbons au110 spectro topomatch noise racemic
+python make_figures_ext.py
 cd ../build
 python build_manuscript.py ../figs ../manuscript/Manuscript_JCP.docx
 python build_si.py ../results ../code ../manuscript/Supplementary_Material.docx

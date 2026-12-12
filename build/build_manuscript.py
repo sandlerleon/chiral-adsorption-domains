@@ -120,6 +120,7 @@ def no_line_numbers(p):
 
 
 def runs(par, text, size=None, bold=False, italic=False):
+    text = C.resolve(text)
     for tok in TOK.split(text):
         if not tok:
             continue
@@ -240,7 +241,7 @@ for b in C.B:
         p.paragraph_format.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT)
         p.add_run("\t")
         runs(p, b[1])
-        p.add_run("\t(%d)" % b[2]).font.name = FONT
+        p.add_run("\t(%d)" % C.eqnums()[b[2]]).font.name = FONT
     elif kind == "fig":
         fig_no += 1
         p = doc.add_paragraph()

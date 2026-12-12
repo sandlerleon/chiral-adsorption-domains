@@ -1,0 +1,9 @@
+# Versions used to produce the published results (Python 3.11.9, Windows 10, Intel Core i7-4770).
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+numba==0.68.1
+gudhi==3.13.0
+matplotlib==3.11.1
+# only for rebuilding the manuscript and supplementary documents (../build)
+python-docx==1.2.0

@@ -5,10 +5,10 @@ surface transport and finite-resolution measurement" (submitted to The Journal o
 
 ## Requirements
 
-Python 3.11, numpy, scipy, scikit-learn, numba, gudhi (3.13), matplotlib.
+Python 3.11 (results produced with 3.11.9). Pinned versions are in `requirements.txt`:
 
 ```
-pip install numpy scipy scikit-learn numba gudhi matplotlib
+pip install -r requirements.txt
 ```
 
 ## Files
@@ -18,15 +18,22 @@ pip install numpy scipy scikit-learn numba gudhi matplotlib
 | `cd_core.py` | surfaces (islands, networks, dispersed; step edges, Voronoi grains, Ising domains), transfer functions, filters and scorers, kinetic Monte Carlo, orientation statistics, persistent homology |
 | `run_experiments.py` | stages `baseline kmc detect dev freeze test orient topo readout`; each writes JSON/NPZ to `../results/` |
 | `make_figures.py` | Figs. 1–6 (`../figs/`, PNG 300 dpi + TIFF 600 dpi) and `../results/summary.json` |
+| `cd_ext.py` | v1.1 extensions: anisotropic transfer function and KMC, ribbon arrays, Au(110) residence model, spectroscopic bands, unmixing and enhancement fields, periodic component matching |
+| `run_extensions.py` | stages `aniso ribbons au110 spectro topomatch noise racemic`; write `../results/ext_*.json` |
+| `make_figures_ext.py` | Figs. 7, 8, S1 and `../results/summary_ext.json` (per-family bootstrap intervals, noise-model and topology-matching summaries) |
 
 ## Run
 
 ```
 python run_experiments.py baseline kmc detect dev freeze test orient topo readout
 python make_figures.py
+python run_extensions.py aniso ribbons au110 spectro topomatch noise racemic
+python make_figures_ext.py
 ```
 
-Total run time is under 30 min on a laptop CPU (KMC about 6 min).
+Measured on an Intel Core i7-4770 (3.4 GHz), Windows 10, Python 3.11.9: the first command takes 9 min 57 s (KMC
+5.5 min) and the extensions 4 min 20 s. A clean rerun of the first command reproduced every result file exactly,
+apart from timestamps and timings.
 
 ## Frozen test protocol
 
